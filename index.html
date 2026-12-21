@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apricot Cat · Differential Equations Practice Hub</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F1E7">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cpath d=%22M10 33L12 6L29.5 17.4Q32 17 34.5 17.4L52 6L54 33Q56 41 52 48Q46 58 32 58.5Q18 58 12 48Q8 41 10 33Z%22 fill=%22%23E99A57%22/%3E%3Cpath d=%22M14.5 12L14.5 24L23.5 17Z%22 fill=%22%23D47C3F%22 opacity=%22.8%22/%3E%3Cpath d=%22M49.5 12L49.5 24L40.5 17Z%22 fill=%22%23D47C3F%22 opacity=%22.8%22/%3E%3Cpath d=%22M21 47Q32 40.5 43 47Q41 55 32 55.8Q23 55 21 47Z%22 fill=%22%23F7E4CE%22/%3E%3Cpath d=%22M32 20.5V27.5M27.5 21.5L28.4 26.5M36.5 21.5L35.6 26.5%22 stroke=%22%23D47C3F%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M18.5 35.6Q23 31.6 27.5 35.6Q23 38.8 18.5 35.6Z%22 fill=%22%23302C29%22/%3E%3Cpath d=%22M36.5 35.6Q41 31.6 45.5 35.6Q41 38.8 36.5 35.6Z%22 fill=%22%23302C29%22/%3E%3Ccircle cx=%2224.4%22 cy=%2235%22 r=%22.9%22 fill=%22%23F7F1E7%22/%3E%3Ccircle cx=%2242.4%22 cy=%2235%22 r=%22.9%22 fill=%22%23F7F1E7%22/%3E%3Cpath d=%22M29.6 42.8H34.4L32 45.6Z%22 fill=%22%23302C29%22 stroke=%22%23302C29%22 stroke-width=%221%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M32 45.6V47.4M32 47.4Q29.8 49.4 27.6 47.8M32 47.4Q34.2 49.4 36.4 47.8%22 stroke=%22%23302C29%22 stroke-width=%221.2%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10.5 41C8 38.6 5 43.4 2 41M10.5 45.4C8 43 5 47.8 2 45.4M53.5 41C56 38.6 59 43.4 62 41M53.5 45.4C56 43 59 47.8 62 45.4%22 stroke=%22%23D47C3F%22 stroke-width=%221.3%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ Design tokens ============ */
+:root{
+  --ap:#E99A57;--ap-d:#D47C3F;--cream:#F7F1E7;--char:#302C29;--white:#FFFFFF;--beige:#E8DFD2;
+  --bg:var(--cream);--surface:var(--white);--tx:var(--char);--bd:var(--beige);
+  --mu:#6B6159;--tint:#FBEEDF;--ap-text:#A55A25;--field:#F3EBDD;
+  --ok:#2F7D57;--ok-bg:rgba(47,125,87,.10);--no:#B8433D;--no-bg:rgba(184,67,61,.09);
+  --panel:#302C29;--panel-tx:#F7F1E7;
+  --sh:0 1px 2px rgba(48,44,41,.05),0 8px 24px rgba(48,44,41,.06);
+  --r:14px;--side:292px;--tb:0px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#1D1A17;--surface:#2A2521;--tx:#F3EBDD;--bd:#41372F;--mu:#B9AB9B;--tint:rgba(233,154,87,.13);
+  --ap-text:#F0A768;--field:#231F1C;--ok:#5CC08C;--ok-bg:rgba(92,192,140,.14);--no:#EE8C86;--no-bg:rgba(238,140,134,.13);
+  --panel:#14110F;--sh:none}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Cambria Math","STIX Two Math",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--ap-d);outline-offset:2px;border-radius:6px}
+.ic{width:18px;height:18px;flex:none}
+
+/* ============ App shell ============ */
+.app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+.side{background:var(--surface);border-right:1px solid var(--bd);position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;z-index:40}
+.brand{display:flex;gap:12px;align-items:center;width:100%;padding:20px 18px 14px;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.brand .mark{width:42px;height:42px;flex:none}
+.brand b{display:block;font-size:1.08rem;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.brand small{display:block;margin-top:2px;color:var(--mu);font-size:.72rem;line-height:1.3;font-weight:500}
+#nav{flex:1;overflow-y:auto;padding:2px 12px 22px;overscroll-behavior:contain}
+#nav h3{margin:20px 10px 6px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+#nav hr{border:0;border-top:1px solid var(--bd);margin:18px 6px 0}
+#nav button{display:flex;align-items:center;gap:11px;width:100%;margin:2px 0;padding:9px 11px;border:0;border-radius:10px;background:transparent;color:var(--tx);font-size:.9rem;font-weight:500;text-align:left;cursor:pointer;line-height:1.3;transition:background .15s,color .15s}
+#nav button .nl{flex:1;min-width:0}
+#nav button .ic{opacity:.8}
+#nav button:hover{background:var(--tint)}
+#nav button.on{background:var(--ap);color:var(--char);font-weight:600}
+#nav button.on .ic{opacity:1}
+#nav button.mock{background:var(--panel);color:var(--panel-tx);border:1px solid rgba(255,255,255,.08)}
+#nav button.mock:hover{background:#3C3733}
+#nav button.mock.on{background:var(--ap);color:var(--char)}
+#nav .pill{flex:none;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(233,154,87,.22);color:#F3C79F}
+#nav button.mock.on .pill{background:rgba(48,44,41,.16);color:var(--char)}
+.topbar{display:none}
+.scrim{display:none}
+.main{width:100%;max-width:1120px;margin:0 auto;padding:32px clamp(16px,3vw,44px) 64px;min-width:0}
+
+/* ============ Dashboard ============ */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:center;background:var(--surface);border:1px solid var(--bd);border-radius:22px;padding:38px 28px 30px 42px;overflow:hidden;box-shadow:var(--sh)}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ap-text);margin-bottom:8px}
+.hero h1{margin:0;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.08;letter-spacing:-.03em;font-weight:700}
+.hero .sub{margin:12px 0 0;font-size:1.12rem;font-weight:600;color:var(--ap-text)}
+.hero p.d{margin:10px 0 0;color:var(--mu);max-width:46ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-art{width:100%;max-width:340px;justify-self:center}
+.hero-art svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px}
+.stat{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--bd);border-radius:var(--r);padding:16px 18px}
+.stat .t{width:42px;height:42px;border-radius:11px;background:var(--tint);color:var(--ap-text);display:grid;place-items:center;flex:none}
+.stat .t .ic{width:21px;height:21px}
+.stat .n{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;line-height:1}
+.stat .l{font-size:.85rem;font-weight:600;margin-top:4px}
+.stat .s{font-size:.76rem;color:var(--mu);line-height:1.3}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:38px 0 14px}
+.sec-title h2{margin:0;font-size:1.2rem;letter-spacing:-.015em}
+.sec-title span{font-size:.82rem;color:var(--mu)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cards.apps{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.card{display:flex;flex-direction:column;gap:6px;text-align:left;padding:18px;background:var(--surface);border:1px solid var(--bd);border-radius:var(--r);color:var(--tx);cursor:pointer;font-size:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.card:hover{border-color:var(--ap);box-shadow:var(--sh);transform:translateY(-2px)}
+.card .ti{width:38px;height:38px;border-radius:10px;background:var(--tint);color:var(--ap-text);display:grid;place-items:center;margin-bottom:6px}
+.card .ti .ic{width:20px;height:20px}
+.card b{font-size:.98rem;font-weight:600;line-height:1.3}
+.card .ds{font-size:.84rem;color:var(--mu);line-height:1.45;flex:1}
+.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:10px;border-top:1px solid var(--bd);font-size:.8rem;font-weight:600;color:var(--ap-text)}
+.exams{margin-top:38px;background:var(--panel);color:var(--panel-tx);border-radius:22px;padding:28px;position:relative;overflow:hidden}
+.exams .ex-top{display:flex;align-items:center;gap:16px;justify-content:space-between}
+.exams h2{margin:0;font-size:1.3rem;letter-spacing:-.015em}
+.exams .eyebrow{color:#F0A768}
+.exams p{margin:6px 0 0;color:#CFC4B6;font-size:.9rem;max-width:56ch}
+.exams .ex-cat{width:60px;height:60px;flex:none;opacity:.95}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.ex-card{display:flex;flex-direction:column;gap:6px;text-align:left;padding:20px;border-radius:var(--r);border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--panel-tx);cursor:pointer;font-size:inherit;transition:border-color .15s,background .15s}
+.ex-card:hover{border-color:var(--ap);background:rgba(255,255,255,.09)}
+.ex-card .big{font-size:2.3rem;font-weight:700;color:var(--ap);line-height:1;letter-spacing:-.03em}
+.ex-card .big small{font-size:.85rem;font-weight:600;color:#CFC4B6;letter-spacing:0;margin-left:6px}
+.ex-card b{font-size:1rem;margin-top:4px}
+.ex-card .ds{font-size:.84rem;color:#CFC4B6;line-height:1.45;flex:1}
+.ex-card .go{margin-top:10px;font-size:.84rem;font-weight:700;color:var(--ap)}
+
+/* ============ Section + question UI ============ */
+.sec-head{margin-bottom:16px}
+.sec-head h2{margin:0;font-size:clamp(1.55rem,2.6vw,2rem);letter-spacing:-.025em;line-height:1.15}
+.sec-head .meta{margin:6px 0 0;color:var(--mu);font-size:.9rem}
+.sec-head.mock{background:var(--panel);color:var(--panel-tx);border-radius:18px;padding:24px 26px}
+.sec-head.mock .eyebrow{color:#F0A768}
+.sec-head.mock .meta{color:#CFC4B6}
+.mh-top{display:flex;gap:16px;justify-content:space-between;align-items:flex-start}
+.mh-cat{width:52px;height:52px;flex:none}
+.mh-note{margin:14px 0 0;font-size:.86rem;color:#CFC4B6;padding:10px 12px;border-left:3px solid var(--ap);background:rgba(255,255,255,.05);border-radius:0 8px 8px 0}
+.chips-l{margin:16px 0 8px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#CFC4B6}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-width:38px;height:38px;padding:0 6px;border-radius:9px;border:1px solid rgba(255,255,255,.24);background:transparent;color:var(--panel-tx);font-size:.8rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--ap)}
+.chip.done{background:var(--ap);border-color:var(--ap);color:var(--char)}
+.chip.ok{background:#5CC08C;border-color:#5CC08C;color:#14110F}
+.chip.bad{background:#EE8C86;border-color:#EE8C86;color:#14110F}
+.bar{position:sticky;top:calc(var(--tb) + 8px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--surface);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:16px;box-shadow:var(--sh)}
+.bar-actions{display:flex;flex-wrap:wrap;gap:8px}
+.prog{display:flex;align-items:center;gap:10px;flex:1;min-width:170px}
+.prog span{font-size:.8rem;color:var(--mu);white-space:nowrap;font-weight:500}
+.prog .tr{flex:1;height:6px;border-radius:9px;background:var(--bd);overflow:hidden}
+.prog .tr i{display:block;height:100%;width:0;background:var(--ap-d);border-radius:9px;transition:width .25s}
+.score{font-weight:700;font-size:.92rem;margin-left:auto}
+.btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--ap-d);background:var(--ap);color:var(--char);font-size:.88rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s;display:inline-flex;align-items:center;gap:8px;line-height:1.2}
+.btn:hover{background:var(--ap-d)}
+.btn.g{background:transparent;border-color:var(--bd);color:var(--tx)}
+.btn.g:hover{background:var(--tint);border-color:var(--ap)}
+.q{background:var(--surface);border:1px solid var(--bd);border-radius:16px;padding:20px 22px 12px;margin-bottom:16px;scroll-margin-top:calc(var(--tb) + 96px);overflow-wrap:anywhere}
+.q-head{display:flex;align-items:center;gap:12px}
+.qn{flex:none;min-width:40px;padding:4px 10px;border-radius:9px;background:var(--ap);color:var(--char);font-size:.82rem;font-weight:700;text-align:center}
+.is-mock .qn{background:var(--panel);color:var(--panel-tx)}
+.q h4{margin:0;font-size:1.05rem;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.stem{white-space:pre-wrap;margin:14px 0 6px;padding:12px 15px;background:var(--field);border:1px solid var(--bd);border-left:3px solid var(--ap);border-radius:10px;font-size:1.02rem;line-height:1.7}
+.part{border-top:1px solid var(--bd);padding:16px 0 10px;margin-top:12px}
+.stem+.part{margin-top:14px}
+.pp{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-bottom:8px;line-height:1.5}
+.pl{flex:none;width:24px;height:24px;margin-top:1px;border-radius:7px;background:var(--tint);border:1px solid var(--bd);display:grid;place-items:center;font-size:.76rem;font-weight:700;color:var(--ap-text)}
+label.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;margin:6px 0;border:1px solid var(--bd);border-radius:10px;background:var(--surface);cursor:pointer;line-height:1.5;transition:border-color .15s,background .15s}
+label.opt:hover{border-color:var(--ap-d)}
+label.opt .ot{flex:1;min-width:0}
+label.opt input{-webkit-appearance:none;appearance:none;flex:none;width:19px;height:19px;margin:2px 0 0;border:2px solid #B4A28D;border-radius:50%;display:grid;place-content:center;background:transparent;cursor:pointer}
+label.opt input::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ap-d);transform:scale(0);transition:transform .12s}
+label.opt input:checked{border-color:var(--ap-d)}
+label.opt input:checked::before{transform:scale(1)}
+label.opt.sel{border-color:var(--ap-d);background:var(--tint)}
+label.opt.c{background:var(--ok-bg);border-color:var(--ok)}
+label.opt.w{background:var(--no-bg);border-color:var(--no)}
+label.opt.c::after,label.opt.w::after{flex:none;font-size:.76rem;font-weight:700;margin-left:auto;padding-left:10px}
+label.opt.c::after{content:"✓ Correct";color:var(--ok)}
+label.opt.w::after{content:"✗ Incorrect";color:var(--no)}
+.ex{display:none;margin:10px 0 4px;padding:11px 14px;background:var(--tint);border-left:3px solid var(--ap);border-radius:0 10px 10px 0;font-size:.92rem;color:var(--tx);line-height:1.6}
+.ex.s{display:block}
+.ex:empty{display:none!important}
+.ex::before{content:"Solution";display:block;margin-bottom:2px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ap-text)}
+.result{display:flex;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--ap);border-radius:16px;padding:18px 22px;margin-bottom:16px;scroll-margin-top:calc(var(--tb) + 80px)}
+.result[hidden]{display:none}
+.res-cat{width:68px;height:68px;flex:none}
+.res-pct{font-size:2.4rem;font-weight:700;letter-spacing:-.03em;line-height:1}
+.res-main{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.res-t{font-weight:600}
+.res-s{font-size:.86rem;color:var(--mu)}
+
+/* ============ Responsive ============ */
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr;padding:30px 24px 22px}
+  .hero-art{max-width:300px;order:-1}
+}
+@media(max-width:900px){
+  :root{--tb:58px}
+  .app{display:block}
+  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;height:var(--tb);padding:0 14px;background:var(--surface);border-bottom:1px solid var(--bd)}
+  .topbar .mark{width:32px;height:32px}
+  .topbar b{font-size:1rem;letter-spacing:-.01em;flex:1}
+  .menu-btn{width:42px;height:42px;border-radius:10px;border:1px solid var(--bd);background:transparent;color:var(--tx);display:grid;place-items:center;cursor:pointer}
+  .menu-btn .ic{width:22px;height:22px}
+  .side{position:fixed;top:0;left:0;bottom:0;width:min(86vw,330px);transform:translateX(-105%);transition:transform .22s ease;box-shadow:none}
+  .side.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.25)}
+  .scrim{position:fixed;inset:0;background:rgba(48,44,41,.45);z-index:35;display:block;opacity:0;pointer-events:none;transition:opacity .2s}
+  .scrim.show{opacity:1;pointer-events:auto}
+  body.lock{overflow:hidden}
+  #nav button{padding:12px 12px}
+  .main{padding:20px 14px 56px}
+}
+@media(max-width:640px){
+  .hero{padding:22px 18px 18px;border-radius:18px}
+  .hero-art{max-width:230px}
+  .stats{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .exams{padding:20px 16px;border-radius:18px}
+  .exams .ex-cat{display:none}
+  .q{padding:16px 14px 8px;border-radius:14px}
+  .stem{font-size:.98rem;padding:10px 12px}
+  label.opt{padding:13px 12px}
+  .bar-actions{width:100%}
+  .bar-actions .btn{flex:1 1 0;justify-content:center;padding:8px 8px;min-height:44px}
+  .score{margin-left:0;width:100%}
+  .sec-head.mock{padding:18px 16px}
+  .mh-cat{display:none}
+  .result{flex-direction:column;align-items:flex-start;gap:10px}
+  .chip{min-width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.card:hover{transform:none}}
+</style></head><body>
+<div class="app">
+<div class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="side"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="mark" data-mark></span><b>Apricot Cat</b></div>
+<aside class="side" id="side">
+<button class="brand" id="brand" aria-label="Apricot Cat – go to dashboard"><span class="mark" data-mark></span><span><b>Apricot Cat</b><small>Differential Equations Practice Hub</small></span></button>
+<nav id="nav" aria-label="Sections"></nav>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main class="main" id="main"></main>
+</div>
+<script>
+// Q(title, stem, [[prompt,[options],correctIndex,explanation],...])
+const Q=(t,s,p)=>({t,s,p});
+// Differential Equations bank - composite MCQ data for the Apricot Cat site.
+// Q(title, stem, [[prompt,[options],correctIndex,explanation],...])
+const BANK={"Higher Order":[
+{"t":"Q1 · Constant coefficients","s":"Consider y'' − 3y' + 2y = e^{3x}.","p":[["A) Roots of the characteristic equation:",["1 and 2","−1 and −2","1 and −2","3 and 2"],0,"r²−3r+2=(r−1)(r−2)."],["B) Trial particular solution coefficient A in yp = A e^{3x}:",["1/2","1","1/4","2"],0,"9A−9A+2A=1 ⇒ A=1/2 (3 is not a root, so no extra x)."],["C) General solution:",["C₁eˣ+C₂e²ˣ+½e³ˣ","C₁eˣ+C₂e²ˣ+e³ˣ","C₁e⁻ˣ+C₂e⁻²ˣ+½e³ˣ","C₁eˣ+C₂xeˣ+½e³ˣ"],0,"y = yc + yp."]]},
+{"t":"Q2 · Resonance","s":"Consider y'' + 4y = sin 2x.","p":[["A) yc =",["C₁cos2x + C₂sin2x","C₁e²ˣ + C₂e⁻²ˣ","(C₁+C₂x)e²ˣ","C₁cos x + C₂sin x"],0,"r²+4=0 ⇒ r=±2i."],["B) Correct trial form of yp:",["x(A cos2x + B sin2x)","A cos2x + B sin2x","A sin2x","x²(A cos2x+B sin2x)"],0,"sin2x already appears in yc, multiply by x."],["C) yp =",["−(x/4)cos2x","(x/4)cos2x","−(x/2)cos2x","−(x/4)sin2x"],0,"Substituting gives A=−1/4, B=0."]]},
+{"t":"Q3 · Resonance of depth three","s":"Determine the form of yp for (D − 2)³y = 17e^{2x} without finding the coefficient.","p":[["A) The multiplicity of the root 2 is:",["3","1","2","0"],0,"(r−2)³ appears in the characteristic equation."],["B) The correct form is:",["A x³e^{2x}","A x²e^{2x}","A xe^{2x}","A e^{2x}"],0,"Multiply the usual trial by x³."],["C) Substituting gives the coefficient A equal to:",["17/6","17","17/3","6/17"],0,"(D−2)³(Ax³e^{2x}) = 6Ae^{2x}."],["D) If instead the right side were 17e^{3x}, the form would be:",["A e^{3x}","A xe^{3x}","A x³e^{3x}","A x²e^{3x}"],0,"3 is not a root, so no extra factor of x."]]},
+{"t":"Q4 · Mixed right side, form only","s":"For y⁽⁴⁾ + y''' = 3x² + 4 sin x − 2 cos x, state the form of yp.","p":[["A) The characteristic roots are:",["0 three times, and −1","0 once, and −1","0 twice, and 1","±i and 0"],0,"r⁴+r³ = r³(r+1)."],["B) Because 0 is a triple root, the polynomial part of yp is multiplied by:",["x³","x","x²","nothing"],0,"A polynomial right side needs x to the multiplicity of 0."],["C) The polynomial part of yp is:",["x³(Ax² + Bx + C)","x(Ax² + Bx + C)","Ax² + Bx + C","x²(Ax² + Bx + C)"],0,"Degree 2 trial times x³."],["D) The complete form of yp is:",["x³(Ax² + Bx + C) + D sin x + E cos x","x³(Ax² + Bx + C) + x(D sin x + E cos x)","x³(Ax² + Bx + C) + D sin x","x²(Ax² + Bx + C) + D cos x"],0,"±i are not roots, so the sine and cosine terms need no extra x."]]},
+{"t":"Q5 · ODE from a real root and a complex pair","s":"Find the third-order homogeneous ODE with auxiliary roots 3 and ±2i.","p":[["A) The characteristic polynomial is:",["r³ − 3r² + 4r − 12","r³ + 3r² + 4r + 12","r³ − 3r² − 4r + 12","r³ − 4r² + 3r − 12"],0,"(r−3)(r²+4)."],["B) The ODE is:",["y''' − 3y'' + 4y' − 12y = 0","y''' − 3y'' + 4y' + 12y = 0","y''' + 3y'' + 4y' − 12y = 0","y''' − 4y'' + 3y' − 12y = 0"],0,"Read the coefficients off the polynomial."],["C) Its general solution is:",["C₁e³ˣ + C₂cos2x + C₃sin2x","C₁e³ˣ + C₂e²ˣ + C₃e⁻²ˣ","(C₁ + C₂x)e³ˣ + C₃sin2x","C₁e⁻³ˣ + C₂cos2x + C₃sin2x"],0,"A complex pair gives cos and sin with no exponential factor."],["D) A complex root pair a ± bi in general contributes:",["e^{ax}(C₁cos bx + C₂sin bx)","C₁cos bx + C₂sin bx","e^{bx}(C₁cos ax + C₂sin ax)","(C₁ + C₂x)e^{ax}"],0,"The real part goes in the exponential, the imaginary part in the frequency."]]},
+{"t":"Q6 · Wronskians","s":"Work with the Wronskian of two solutions.","p":[["A) W(x, x²) equals:",["x²","2x","x","0"],0,"x·2x − x²·1 = x²."],["B) W(e⁻ˣ, xe⁻ˣ) equals:",["e^{−2x}","e^{−x}","0","xe^{−2x}"],0,"e⁻ˣ(−e⁻ˣ + xe⁻ˣ) − xe⁻ˣ(−e⁻ˣ) = e^{−2x}."],["C) W(cos2x, sin2x) equals:",["2","1","0","2cos2x sin2x"],0,"2cos²2x + 2sin²2x."],["D) Two solutions are independent on an interval exactly when:",["their Wronskian is nonzero somewhere on it","their Wronskian is zero everywhere on it","they are both exponential functions","they satisfy the same ODE"],0,"A nonzero Wronskian is the test for a fundamental set."]]},
+{"t":"Q7 · Reduction of order","s":"Given that y₁ = eˣ solves x y'' − (2x + 1)y' + (x + 1)y = 0, find a second solution.","p":[["A) In standard form the coefficient P(x) is:",["−(2x + 1)/x","(2x + 1)/x","(x + 1)/x","−1/x"],0,"Divide the equation by x."],["B) The reduction formula gives u' equal to:",["x","1/x","x²","e^{−2x}x"],0,"u' = e^{−∫P dx}/y₁² = e^{2x}x/e^{2x} = x."],["C) Then u equals:",["x²/2","x","x²","ln x"],0,"Integrate x."],["D) A second independent solution is:",["y₂ = x²eˣ/2","y₂ = xeˣ","y₂ = x²e^{−x}/2","y₂ = eˣ/2"],0,"y₂ = u y₁ with u = x²/2."]]},
+{"t":"Q8 · Particular solution of a fifth-order operator","s":"Find a particular solution of (D⁵ + 2)y = 4x + 2.","p":[["A) Since D⁵ kills every linear function, the trial solution is:",["Ax + B","Ax² + Bx","Ae^{2x}","A"],0,"The right side is linear and 0 is not a root of r⁵ + 2."],["B) Substituting yp = Ax + B gives:",["2(Ax + B) = 4x + 2","(A + 2)x + 2B = 4x + 2","2Ax = 4x + 2","A + 2Ax = 4x + 2"],0,"D⁵yp = 0 for a linear function."],["C) The particular solution is:",["y = 2x + 1","y = 2x − 1","y = 2x","y = x + 2"],0,"2A = 4 and 2B = 2."],["D) The complementary solution of (D⁵ + 2)y = 0 has:",["one real root and two complex pairs","five real roots","a repeated root at zero","roots ±i and 0"],0,"r⁵ = −2 has one real fifth root and four complex ones."]]}],"Variation of Parameters & Cauchy–Euler":[
+{"t":"Q1 · Cauchy–Euler","s":"Consider x²y'' − 2xy' + 2y = 0, x>0, with y(1)=0, y'(1)=1.","p":[["A) With x=eᵗ the equation becomes:",["(Θ²−3Θ+2)y=0","(Θ²−2Θ+2)y=0","(Θ²+3Θ+2)y=0","(Θ²−Θ−2)y=0"],0,"Θ(Θ−1)−2Θ+2=Θ²−3Θ+2."],["B) General solution:",["C₁x + C₂x²","C₁x + C₂x⁻²","C₁ + C₂ln x","(C₁+C₂ln x)x"],0,"Roots 1,2 ⇒ x and x²."],["C) Particular solution:",["x² − x","x − x²","x²+x","2x²−x"],0,"C₁+C₂=0, C₁+2C₂=1 ⇒ C₂=1, C₁=−1."]]},
+{"t":"Q2 · Variation of parameters","s":"Consider y'' + y = sec x.","p":[["A) Wronskian of cos x and sin x:",["1","−1","0","sin x cos x"],0,"cos²+sin²=1."],["B) u₁' = −sin x·sec x =",["−tan x","tan x","−sec x","−cot x"],0,"sin x/cos x."],["C) A particular solution:",["cos x ln|cos x| + x sin x","−cos x ln|cos x| + x sin x","cos x ln|sec x| + x sin x","x cos x + sin x ln|cos x|"],0,"u₁=ln|cos x|, u₂=x."]]},
+{"t":"Q3 · Variation of parameters, y'' − y = 1/x","s":"Consider y'' − y = 1/x with y₁ = eˣ and y₂ = e⁻ˣ.","p":[["A) The Wronskian of y₁ and y₂ is:",["−2","2","e^{2x}","1"],0,"eˣ(−e⁻ˣ) − e⁻ˣ(eˣ) = −2."],["B) Then u₁' equals:",["e^{−x}/(2x)","−e^{−x}/(2x)","eˣ/(2x)","−eˣ/(2x)"],0,"u₁' = −y₂f/W = −e⁻ˣ(1/x)/(−2)."],["C) And u₂' equals:",["−eˣ/(2x)","eˣ/(2x)","−e^{−x}/(2x)","e^{−x}/(2x)"],0,"u₂' = y₁f/W = eˣ(1/x)/(−2)."],["D) The particular solution is:",["½eˣ∫(e^{−x}/x)dx − ½e^{−x}∫(eˣ/x)dx","½eˣ∫(eˣ/x)dx − ½e^{−x}∫(e^{−x}/x)dx","eˣ∫(e^{−x}/x)dx + e^{−x}∫(eˣ/x)dx","−½eˣ∫(e^{−x}/x)dx + ½e^{−x}∫(eˣ/x)dx"],0,"yp = y₁u₁ + y₂u₂ with the signs carried through."]]},
+{"t":"Q4 · Variation of parameters with a repeated root","s":"Solve (D² − 6D + 9)y = e^{3x}/x².","p":[["A) A fundamental set is:",["e^{3x} and xe^{3x}","e^{3x} and e^{−3x}","cos3x and sin3x","e^{3x} and x²e^{3x}"],0,"The root 3 is repeated."],["B) The Wronskian of that set is:",["e^{6x}","e^{3x}","2e^{3x}","x e^{6x}"],0,"e^{3x}(e^{3x} + 3xe^{3x}) − 3xe^{6x} = e^{6x}."],["C) Then u₁' equals:",["−1/x","1/x","−1/x²","−x"],0,"−xe^{3x}·(e^{3x}/x²)/e^{6x} = −1/x."],["D) The general solution is:",["c₁e^{3x} + c₂xe^{3x} − e^{3x}ln x","c₁e^{3x} + c₂xe^{3x} + e^{3x}ln x","c₁e^{3x} + c₂xe^{3x} − xe^{3x}ln x","c₁e^{3x} + c₂xe^{3x} − e^{3x}/x"],0,"u₂ = −1/x absorbs into c₂xe^{3x}."]]},
+{"t":"Q5 · Third-order Euler equation","s":"Solve x³y''' − 4x²y'' + 8xy' − 8y = 4 ln x for x positive.","p":[["A) The indicial polynomial is:",["Θ³ − 7Θ² + 14Θ − 8","Θ³ − 4Θ² + 8Θ − 8","Θ³ − 7Θ² + 8Θ − 8","Θ³ + 7Θ² + 14Θ + 8"],0,"Θ(Θ−1)(Θ−2) − 4Θ(Θ−1) + 8Θ − 8."],["B) Its roots are:",["1, 2 and 4","1, 2 and 3","−1, 2 and 4","1, 1 and 4"],0,"Θ³ − 7Θ² + 14Θ − 8 = (Θ−1)(Θ−2)(Θ−4)."],["C) The complementary solution is:",["C₁x + C₂x² + C₃x⁴","C₁eˣ + C₂e²ˣ + C₃e⁴ˣ","C₁x + C₂x² + C₃x³","C₁ + C₂x + C₃x²"],0,"Roots 1, 2, 4 give x, x², x⁴."],["D) A particular solution, with t = ln x, is:",["−(ln x)/2 − 7/8","−(ln x)/2 + 7/8","(ln x)/2 − 7/8","−x/2 − 7/8"],0,"(Θ−1)(Θ−2)(Θ−4)(at + b) = 4t gives a = −1/2, b = −7/8."]]},
+{"t":"Q6 · Euler initial value problem","s":"Solve x²y'' − 4xy' + 4y = 4x² − 6x³ with y(2) = 4 and y'(2) = −1.","p":[["A) The indicial roots are:",["1 and 4","−1 and −4","2 and 4","1 and 2"],0,"Θ² − 5Θ + 4 = 0."],["B) The complementary solution is:",["c₁x + c₂x⁴","c₁x + c₂x²","c₁eˣ + c₂e⁴ˣ","c₁ + c₂x⁴"],0,"Distinct real roots 1 and 4."],["C) The particular solution is:",["−2x² + 3x³","2x² − 3x³","−2x² − 3x³","−x² + 3x³"],0,"4x² divided by −2, and −6x³ divided by −2."],["D) Applying the initial conditions gives:",["(5/3)x − 2x² + 3x³ − (23/24)x⁴","(5/3)x − 2x² + 3x³ + (23/24)x⁴","(3/5)x + 2x² + 3x³ − (23/24)x⁴","(5/3)x − 2x² − 3x³ − (23/24)x⁴"],0,"c₁ = 5/3 and c₂ = −23/24 from the two conditions."]]},
+{"t":"Q7 · Euler equation with complex roots","s":"Solve x²y'' + xy' + 4y = 0 for x positive.","p":[["A) The indicial equation is:",["Θ² + 4 = 0","Θ² − 4 = 0","Θ² + Θ + 4 = 0","Θ² + 2Θ + 4 = 0"],0,"Θ(Θ−1) + Θ + 4 = Θ² + 4."],["B) The indicial roots are:",["±2i","±2","−1 ± 2i","0 and −1"],0,"Pure imaginary roots."],["C) The general solution is:",["C₁cos(2ln x) + C₂sin(2ln x)","C₁x² + C₂x^{−2}","x(C₁cos2x + C₂sin2x)","C₁cos2x + C₂sin2x"],0,"A complex pair ±bi gives cos and sin of b ln x."],["D) As x tends to 0 the solutions:",["oscillate with no limit","tend to 0","tend to a constant","grow like x²"],0,"cos(2ln x) oscillates as ln x goes to minus infinity."]]}],"Laplace Transform":[
+{"t":"Q1 · Shifting & derivatives of transforms","s":"Find L{ t e^{−2t} sin 3t }.","p":[["A) L{sin 3t} =",["3/(s²+9)","s/(s²+9)","3/(s²−9)","1/(s²+9)"],0,"Table."],["B) L{t sin 3t} =",["6s/(s²+9)²","−6s/(s²+9)²","3s/(s²+9)²","6/(s²+9)²"],0,"−d/ds[3/(s²+9)]."],["C) L{t e^{−2t} sin 3t} =",["6(s+2)/((s+2)²+9)²","6(s−2)/((s−2)²+9)²","6s/((s+2)²+9)²","3(s+2)/((s+2)²+9)²"],0,"Replace s by s+2."]]},
+{"t":"Q2 · Division by t & integrals","s":"Let f(t)=sinh t / t.","p":[["A) L{sinh t / t} =",["½ ln((s+1)/(s−1))","½ ln((s−1)/(s+1))","ln((s+1)/(s−1))","arctan(1/s)"],0,"∫ₛ^∞ du/(u²−1)."],["B) L{∫₀ᵗ (sinh u/u) du} =",["(1/2s) ln((s+1)/(s−1))","½ ln((s+1)/(s−1))","(1/s²) ln((s+1)/(s−1))","(1/s) arctan s"],0,"Divide by s."],["C) L{δ(t−3)} =",["e^{−3s}","e^{3s}","e^{−3s}/s","1"],0,"Impulse property."]]},
+{"t":"Q3 · Step & periodic","s":"Let f(t)=(t−2)²U(t−2) and g(t)=|sin t|.","p":[["A) L{f} =",["2e^{−2s}/s³","2e^{2s}/s³","e^{−2s}/s³","2e^{−2s}/s²"],0,"e^{−as}F(s), L{t²}=2/s³."],["B) Period of g:",["π","2π","π/2","1"],0,"|sin t| repeats every π."],["C) ∫₀^π e^{−st} sin t dt =",["(1+e^{−πs})/(s²+1)","(1−e^{−πs})/(s²+1)","(1+e^{−πs})/(s²−1)","1/(s²+1)"],0,"Then L{g}=this/(1−e^{−πs})."]]},
+{"t":"Q4 · Transform of an integral","s":"Find L{∫₀ᵗ (sin u)/u du}.","p":[["A) L{sin t / t} equals:",["arctan(1/s)","ln(s/(s+1))","arctan s","1/(s² + 1)"],0,"Division by t integrates the transform of sin t."],["B) An equivalent form of arctan(1/s) is:",["π/2 − arctan s","π/2 + arctan s","π − arctan s","arctan s − π/2"],0,"arctan(1/s) + arctan s = π/2 for positive s."],["C) Integrating from 0 to t divides the transform by s, so:",["(1/s)[π/2 − arctan s]","s[π/2 − arctan s]","(1/s²)[π/2 − arctan s]","(1/s)[π/2 + arctan s]"],0,"L{∫₀ᵗ f} = F(s)/s."],["D) As s tends to infinity this transform tends to:",["0, matching f(0) = 0","π/2","infinity","1"],0,"The initial value theorem applied to f(0) = 0."]]},
+{"t":"Q5 · A triangular pulse","s":"Let f(t) = t for 0 ≤ t ≤ 1, f(t) = 2 − t for 1 ≤ t ≤ 2, and f(t) = 0 for t greater than 2.","p":[["A) In step functions f(t) equals:",["t − 2(t − 1)U(t − 1) + (t − 2)U(t − 2)","t − (t − 1)U(t − 1) + (t − 2)U(t − 2)","tU(t) − (t − 2)U(t − 2)","t − 2(t − 1)U(t − 1)"],0,"The slope drops by 2 at t = 1 and rises by 1 at t = 2."],["B) Then L{f} equals:",["1/s² − 2e^{−s}/s² + e^{−2s}/s²","1/s² − e^{−s}/s² + e^{−2s}/s²","1/s² − 2e^{−s}/s + e^{−2s}/s","1/s² + 2e^{−s}/s² + e^{−2s}/s²"],0,"Each term is a shifted 1/s²."],["C) This simplifies to:",["(1 − e^{−s})²/s²","(1 + e^{−s})²/s²","(1 − e^{−2s})/s²","(1 − e^{−s})/s²"],0,"The numerator is a perfect square."],["D) The transform tends to 0 as s grows, which matches:",["f(0) = 0","f(2) = 0","the area under f","f(1) = 1"],0,"The initial value theorem gives f(0) = lim sF(s)."]]},
+{"t":"Q6 · A periodic square wave","s":"Let f(t) = 1 for 0 ≤ t ≤ 1, f(t) = 0 for 1 ≤ t ≤ 2, and f be periodic with period 2.","p":[["A) The period of f is:",["2","1","π","4"],0,"The pattern repeats every 2 units."],["B) The transform over one period, ∫₀² e^{−st}f(t)dt, equals:",["(1 − e^{−s})/s","(1 + e^{−s})/s","(1 − e^{−2s})/s","e^{−s}/s"],0,"Only the first half contributes."],["C) For a periodic function the transform is that integral divided by 1 − e^{−2s}, so:",["F(s) = (1 − e^{−s})/(s(1 − e^{−2s}))","F(s) = (1 − e^{−s})/(1 − e^{−2s})","F(s) = (1 − e^{−s})/(s(1 + e^{−2s}))","F(s) = 1/(s(1 − e^{−2s}))"],0,"F = (one period)/(1 − e^{−sT})."],["D) Since 1 − e^{−2s} = (1 − e^{−s})(1 + e^{−s}), F simplifies to:",["1/(s(1 + e^{−s}))","1/(s(1 − e^{−s}))","(1 − e^{−s})/s","1/(1 + e^{−s})"],0,"Cancel the common factor."]]}],"Inverse Laplace Transform":[
+{"t":"Q1 · Partial fractions","s":"F(s) = (2s²+5s−1)/(s³−s).","p":[["A) Constant for 1/s:",["1","3","−2","−1"],0,"s=0: −1 = A(−1)."],["B) Constant for 1/(s−1):",["3","1","−2","2"],0,"s=1: 6 = B·2."],["C) f(t) =",["1+3eᵗ−2e⁻ᵗ","1+3e⁻ᵗ−2eᵗ","3eᵗ−2e⁻ᵗ","1−3eᵗ+2e⁻ᵗ"],0,"C=−2 for 1/(s+1)."]]},
+{"t":"Q2 · Shift & second shift","s":"Find L⁻¹ of F(s)=s/(s+2)⁴ and G(s)=s e^{−3s}/(s²+4).","p":[["A) s/(s+2)⁴ rewritten:",["1/(s+2)³ − 2/(s+2)⁴","1/(s+2)³ + 2/(s+2)⁴","1/(s+2)⁴ − 2/(s+2)³","2/(s+2)³"],0,"s=(s+2)−2."],["B) L⁻¹{F} =",["e⁻²ᵗ(t²/2 − t³/3)","e⁻²ᵗ(t²/2 + t³/3)","e²ᵗ(t²/2 − t³/3)","e⁻²ᵗ(t²−t³)"],0,"t²/2! and 2·t³/3!."],["C) L⁻¹{G} =",["cos2(t−3)U(t−3)","cos2t U(t−3)","sin2(t−3)U(t−3)","cos2(t+3)U(t+3)"],0,"Second shifting theorem."]]},
+{"t":"Q3 · Convolution","s":"Find L⁻¹{1/(s²+1)²}.","p":[["A) Write as:",["sin t * sin t","cos t * cos t","sin t * cos t","t * sin t"],0,"Product of 1/(s²+1) twice."],["B) Result:",["(sin t − t cos t)/2","(sin t + t cos t)/2","(t cos t − sin t)/2","t sin t/2"],0,"∫₀ᵗ sin(t−u)sin u du."]]},
+{"t":"Q4 · A logarithm","s":"Find L⁻¹{ln((s + 3)/(s + 4))}.","p":[["A) Differentiating F gives:",["1/(s + 3) − 1/(s + 4)","1/(s + 4) − 1/(s + 3)","1/(s + 3) + 1/(s + 4)","1/(s² + 7s + 12)"],0,"ln(s+3) − ln(s+4)."],["B) Since L{t f(t)} = −F'(s), the product t f(t) equals:",["e^{−4t} − e^{−3t}","e^{−3t} − e^{−4t}","e^{3t} − e^{4t}","e^{−4t} + e^{−3t}"],0,"−F'(s) = 1/(s+4) − 1/(s+3)."],["C) Therefore f(t) equals:",["(e^{−4t} − e^{−3t})/t","(e^{−3t} − e^{−4t})/t","(e^{−4t} − e^{−3t})","t(e^{−4t} − e^{−3t})"],0,"Divide by t."],["D) As t tends to 0, f(t) tends to:",["−1","0","infinity","1"],0,"The numerator behaves like −t."]]},
+{"t":"Q5 · An arctangent","s":"Find L⁻¹{arctan(2/s)}.","p":[["A) Differentiating F with respect to s gives:",["−2/(s² + 4)","2/(s² + 4)","−2/(s² + 1)","2/(s² + 2)"],0,"d/ds arctan(2/s) = −2/(s²+4)."],["B) So t f(t) equals:",["sin 2t","2 sin 2t","cos 2t","sin t"],0,"2/(s²+4) is the transform of sin2t."],["C) Therefore f(t) equals:",["sin2t / t","2 sin2t / t","sin2t","sin2t / (2t)"],0,"Divide by t."],["D) As t tends to 0, f(t) tends to:",["2","0","1","infinity"],0,"sin2t/t tends to 2."]]}],"Convolution & Integral Equations":[
+{"t":"Q1 · An integral equation","s":"Solve f(x) = 1 − ∫₀ˣ (x − t)f(t)dt.","p":[["A) The integral is the convolution of:",["x and f(x)","1 and f(x)","x² and f(x)","eˣ and f(x)"],0,"The kernel is (x − t) with no extra factor."],["B) Taking transforms gives:",["F(s) = 1/s − F(s)/s²","F(s) = 1/s − F(s)/s","F(s) = 1 − F(s)/s²","F(s) = 1/s + F(s)/s²"],0,"L{x} = 1/s² and the convolution becomes a product."],["C) Solving for F gives:",["F(s) = s/(s² + 1)","F(s) = 1/(s² + 1)","F(s) = s²/(s² + 1)","F(s) = 1/s"],0,"F(1 + 1/s²) = 1/s, so F = s/(s²+1)."],["D) Therefore f(x) equals:",["cos x","sin x","1","e^{−x}"],0,"Check: f(0) = 1 as the equation requires."]]},
+{"t":"Q2 · A Volterra equation","s":"Solve y(t) = t + ∫₀ᵗ y(u) sin(t − u)du.","p":[["A) The integral is the convolution of:",["y(t) and sin t","y(t) and cos t","t and sin t","y(t) and t"],0,"The kernel is sin(t − u)."],["B) Taking transforms gives:",["Y = 1/s² + Y/(s² + 1)","Y = 1/s² + Y/(s² − 1)","Y = 1/s + Y/(s² + 1)","Y = 1/s² − Y/(s² + 1)"],0,"L{t} = 1/s² and L{sin t} = 1/(s²+1)."],["C) Solving for Y gives:",["Y = (s² + 1)/s⁴","Y = 1/(s²(s² + 1))","Y = s²/(s² + 1)","Y = (s² − 1)/s⁴"],0,"Y(s²/(s²+1)) = 1/s²."],["D) Therefore y(t) equals:",["t + t³/6","t + t²/2","t + sin t","t + t³"],0,"Y = 1/s² + 1/s⁴."]]}],"Applications › Evaluating Integrals":[
+{"t":"Q1","s":"Use Laplace transforms to evaluate integrals.","p":[["A) ∫₀^∞ t e^{−3t} sin t dt =",["3/50","3/10","1/10","6/10"],0,"2s/(s²+1)² at s=3 = 6/100 = 3/50."],["B) ∫₀^∞ (e^{−3t}−e^{−6t})/t dt =",["ln 2","ln 3","ln ½","1/3"],0,"ln((s+6)/(s+3)) at s=0."]]},
+{"t":"Q2","s":"Evaluate using L{tⁿ}, L{sin t/t}.","p":[["A) ∫₀^∞ t² e^{−2t} dt =",["1/4","1/8","1/2","2"],0,"2/s³ at s=2."],["B) ∫₀^∞ (sin t)/t dt =",["π/2","π","1","π/4"],0,"π/2 − arctan 0."],["C) ∫₀^∞ e^{−t}(sin t)/t dt =",["π/4","π/2","1/2","ln 2"],0,"π/2 − arctan 1."]]},
+{"t":"Q3 · Differentiation under the integral sign","s":"Given ∫₀^π dx/(a − cos x) = π/√(a² − 1) for a greater than 1, evaluate ∫₀^π dx/(2 − cos x)².","p":[["A) Differentiating both sides with respect to a gives:",["−∫₀^π dx/(a − cos x)² = d/da[π/√(a² − 1)]","∫₀^π dx/(a − cos x)² = d/da[π/√(a² − 1)]","−∫₀^π x dx/(a − cos x)² = d/da[π/√(a² − 1)]","the derivative is zero"],0,"The integrand depends on a through a − cos x."],["B) The derivative on the right equals:",["−πa/(a² − 1)^{3/2}","πa/(a² − 1)^{3/2}","−π/(a² − 1)^{3/2}","π/(a² − 1)"],0,"Differentiate π(a²−1)^{−1/2}."],["C) Therefore ∫₀^π dx/(a − cos x)² equals:",["πa/(a² − 1)^{3/2}","π/(a² − 1)^{3/2}","πa/(a² − 1)^{1/2}","2πa/(a² − 1)^{3/2}"],0,"The two minus signs cancel."],["D) At a = 2 the integral equals:",["2π/(3√3)","π/(3√3)","4π/(3√3)","2π/3"],0,"2π/(8 − 1)^{3/2} with 3^{3/2} = 3√3."]]}],"Applications › Initial & Final Value":[
+{"t":"Q1","s":"Let F(s) = (3s+2)/(s(s+4)).","p":[["A) f(0⁺)=lim sF(s) =",["3","2","1/2","0"],0,"Initial value theorem."],["B) f(∞)=lim_{s→0} sF(s) =",["1/2","3","0","2"],0,"2/4."],["C) f(t) =",["½ + (5/2)e⁻⁴ᵗ","½ − (5/2)e⁻⁴ᵗ","3 + e⁻⁴ᵗ","½ + 3e⁻⁴ᵗ"],0,"Partial fractions; f(0)=3 ✓."]]},
+{"t":"Q2","s":"Let F(s) = (2s+5)/((s+1)(s+3)).","p":[["A) f(0⁺) =",["2","5/3","0","1/2"],0,"lim sF = 2."],["B) f(∞) =",["0","2","5/3","1"],0,"Poles −1, −3 are stable ⇒ 0."],["C) f(t) =",["(3/2)e⁻ᵗ + (1/2)e⁻³ᵗ","(1/2)e⁻ᵗ + (3/2)e⁻³ᵗ","(3/2)e⁻ᵗ − (1/2)e⁻³ᵗ","2e⁻ᵗ"],0,"A=3/2, B=1/2; f(0)=2 ✓."]]},
+{"t":"Q3 · A final value that does not vanish","s":"Let F(s) = (s + 4)/(s(s + 2)).","p":[["A) The initial value theorem gives f(0⁺) equal to:",["1","2","4","0"],0,"lim sF = 1."],["B) The final value theorem gives f(∞) equal to:",["2","1","0","4"],0,"lim sF at s = 0 is 4/2."],["C) The partial fractions are:",["2/s − 1/(s + 2)","1/s + 2/(s + 2)","2/s + 1/(s + 2)","4/s − 2/(s + 2)"],0,"A = 2 at s = 0 and B = −1 at s = −2."],["D) Therefore f(t) equals:",["2 − e^{−2t}","2 + e^{−2t}","1 − 2e^{−2t}","2 − 2e^{−t}"],0,"Check f(0) = 1 and f(∞) = 2."]]}],"Applications › Solving DEs":[
+{"t":"Q1","s":"Solve y'' − 6y' + 9y = t²e^{3t}, y(0)=2, y'(0)=6.","p":[["A) (s²−6s+9)Y =",["2(s−3) + 2/(s−3)³","2s + 2/(s−3)³","2(s−3) + 2/(s−3)²","2s−6"],0,"Initial terms 2s+6−12=2(s−3)."],["B) Y(s) =",["2/(s−3) + 2/(s−3)⁵","2/(s−3) + 2/(s−3)³","2/(s+3)+2/(s+3)⁵","2/(s−3)⁵"],0,"Divide by (s−3)²."],["C) y(t) =",["2e³ᵗ + t⁴e³ᵗ/12","2e³ᵗ + t²e³ᵗ/2","2e³ᵗ + t⁴e³ᵗ/4","2e⁻³ᵗ + t⁴e⁻³ᵗ/12"],0,"L⁻¹{2/(s−3)⁵}=2t⁴e³ᵗ/24."]]},
+{"t":"Q2 · An impulse at t = π","s":"Solve y'' + y = δ(t − π) with y(0) = 0 and y'(0) = 0.","p":[["A) The transform of the impulse is:",["e^{−πs}","e^{πs}","1/(s − π)","1"],0,"L{δ(t − a)} = e^{−as}."],["B) Therefore Y(s) equals:",["e^{−πs}/(s² + 1)","e^{−πs}/(s² − 1)","1/(s² + 1)","e^{−πs}/s"],0,"Divide by s² + 1."],["C) Therefore y(t) equals:",["sin(t − π)U(t − π)","sin t U(t − π)","cos(t − π)U(t − π)","sin(t + π)U(t + π)"],0,"Second shifting theorem."],["D) Since sin(t − π) = −sin t, the solution for t greater than π is:",["−sin t, so the motion continues as a sine","sin t","zero","a constant"],0,"The impulse reverses the velocity at t = π."]]}],"Applications › RLC Circuits":[
+{"t":"Q1","s":"Series RLC with L=1 H, R=10 Ω, C=1/9 F, E=9 sin t, I(0)=I'(0)=0: I'' + 10I' + 9I = 9 cos t.","p":[["A) Characteristic roots:",["−1, −9","1, 9","−1, 9","−5±2i"],0,"r²+10r+9."],["B) Damping type (R²−4L/C):",["Overdamped (64>0)","Critically damped","Underdamped","Undamped"],0,"100−36=64."],["C) Steady-state current:",["(18/41)cos t + (45/82)sin t","(45/82)cos t + (18/41)sin t","(9/10)cos t","(18/41)sin t"],0,"8A+10B=9, −10A+8B=0."]]},
+{"t":"Q2","s":"Series RLC: L=1 H, R=2 Ω, C=1/5 F, source-free: I'' + 2I' + 5I = 0.","p":[["A) Roots:",["−1 ± 2i","−1, −5","1 ± 2i","−2 ± i"],0,"r=(−2±√(4−20))/2."],["B) Damping type:",["Underdamped (R²−4L/C = −16 <0)","Overdamped","Critically damped","Undamped"],0,"4−20=−16."],["C) Transient form:",["e⁻ᵗ(C₁cos2t + C₂sin2t)","e⁻²ᵗ(C₁cos t + C₂sin t)","C₁e⁻ᵗ + C₂e⁻⁵ᵗ","(C₁+C₂t)e⁻ᵗ"],0,"α=−1, β=2."]]},
+{"t":"Q3 · Critical damping","s":"A series RLC circuit has L = 1 H, R = 2 Ω and C = 1 F.","p":[["A) The quantity R² − 4L/C equals:",["0","4","−4","2"],0,"4 − 4 = 0."],["B) The circuit is:",["critically damped","overdamped","underdamped","undamped"],0,"A zero discriminant is critical damping."],["C) The current has the form:",["(C₁ + C₂t)e^{−t}","C₁e^{−t} + C₂e^{−3t}","e^{−t}(C₁cos t + C₂sin t)","C₁cos t + C₂sin t"],0,"A repeated root −1."],["D) The natural frequency 1/√(LC) equals:",["1 rad/s","2 rad/s","0.5 rad/s","4 rad/s"],0,"1/√(1·1) = 1."]]},
+{"t":"Q4 · A mass on a spring with an impulse","s":"A mass-spring system with m = 1, k = 1 and no damping is struck by an impulse F(t) = δ(t − π). With y(0) = 0 and y'(0) = 1, the motion satisfies y'' + y = δ(t − π).","p":[["A) The transformed equation is:",["(s² + 1)Y = 1 + e^{−πs}","(s² + 1)Y = e^{−πs}","(s² + 1)Y = 1","(s² + 1)Y = s + e^{−πs}"],0,"y'(0) = 1 contributes 1 and the impulse contributes e^{−πs}."],["B) Therefore Y(s) equals:",["1/(s² + 1) + e^{−πs}/(s² + 1)","1/(s² + 1) + e^{−πs}/s","e^{−πs}/(s² + 1)","s/(s² + 1) + e^{−πs}/(s² + 1)"],0,"Divide by s² + 1."],["C) Therefore y(t) equals:",["sin t + sin(t − π)U(t − π)","sin t + sin t U(t − π)","cos t + sin(t − π)U(t − π)","sin t − sin(t + π)U(t − π)"],0,"Two inverse transforms added."],["D) For t greater than π the motion is:",["zero, because the impulse exactly cancels the velocity","sin t","−sin t","a constant 1"],0,"sin(t−π) = −sin t, so the two terms cancel."]]}]};
+const MOCK_DIFF=[
+Q("Q1 · Order, linearity and fundamental solutions","For the ODE  y'' − 2y' − 3y = 0 :",[
+["A) Its order and type:",["Second order, linear, homogeneous","First order, linear","Second order, non-linear","Third order, linear"],0,"The highest derivative is y'' and the equation is linear in y."],
+["B) A fundamental set of solutions:",["e^{3x} and e^{−x}","e^{−3x} and e^{x}","e^{3x} and e^{2x}","cos x and sin x"],0,"r²−2r−3=(r−3)(r+1)."],
+["C) The Wronskian of that set at x = 0:",["−4","4","1","0"],0,"W = −4e^{2x}, so W(0) = −4."],
+["D) The solution with y(0)=1, y'(0)=1:",["y = ½(e^{3x} + e^{−x})","y = ½(e^{3x} − e^{−x})","y = e^{3x} + e^{−x}","y = ½(e^{−3x} + e^{x})"],0,"C₁+C₂=1 and 3C₁−C₂=1 give C₁=C₂=½."]]),
+Q("Q2 · Repeated and complex roots","Read the auxiliary equation and write the solution.",[
+["A) The auxiliary equation is (r−3)²(r²+9) = 0. The order and the general solution:",["4th order: (C₁+C₂x)e^{3x} + C₃cos3x + C₄sin3x","3rd order: C₁e^{3x} + C₂cos3x + C₃sin3x","4th order: (C₁+C₂x)e^{3x} + C₃cos9x + C₄sin9x","2nd order: (C₁+C₂x)e^{3x}"],0,"r=3 double gives (C₁+C₂x)e^{3x}; r=±3i gives cos3x and sin3x."],
+["B) y'' + 6y' + 9y = 0 with y(0)=2, y'(0)=0:",["y = (2+6x)e^{−3x}","y = 2e^{−3x}","y = (2−6x)e^{−3x}","y = 2e^{3x} + 6xe^{3x}"],0,"r=−3 double; C₁=2 and C₂−3C₁=0 give C₂=6."],
+["C) y'' + 4y' + 13y = 0:",["y = e^{−2x}(C₁cos3x + C₂sin3x)","y = e^{2x}(C₁cos3x + C₂sin3x)","y = e^{−2x}(C₁cos13x + C₂sin13x)","y = C₁e^{−2x} + C₂e^{−13x}"],0,"r = −2 ± 3i."],
+["D) The same equation with y(0)=1, y'(0)=−2:",["y = e^{−2x}cos3x","y = e^{−2x}(cos3x + sin3x)","y = cos3x","y = e^{−2x}sin3x"],0,"C₁=1 and C₂−2C₁=−2 give C₂=0."]]),
+Q("Q3 · Resonance with a repeated root","Consider  y'' − 2y' + y = e^{x} .",[
+["A) The complementary function:",["(C₁+C₂x)e^{x}","C₁e^{x} + C₂e^{−x}","C₁e^{−x} + C₂xe^{−x}","(C₁+C₂x)e^{−x}"],0,"r²−2r+1=(r−1)²."],
+["B) The correct form of the particular solution:",["Ax²e^{x}","Ae^{x}","Axe^{x}","Ax³e^{x}"],0,"e^{x} and xe^{x} are both in yc, so multiply by x²."],
+["C) The particular solution:",["½x²e^{x}","x²e^{x}","¼x²e^{x}","2x²e^{x}"],0,"Put y=v e^{x}: then v''=1, so v=x²/2."],
+["D) The general solution:",["(C₁ + C₂x + ½x²)e^{x}","(C₁ + C₂x)e^{x} + ½x²","C₁e^{x} + C₂e^{−x} + ½x²e^{x}","(C₁ + C₂x + ½x²)e^{−x}"],0,"y = yc + yp."]]),
+Q("Q4 · Superposition and one resonant term","Consider  y'' + y = x + cos x .",[
+["A) The complementary function:",["C₁cos x + C₂sin x","C₁e^{x} + C₂e^{−x}","C₁cos x + C₂sin x + x","(C₁+C₂x)cos x"],0,"r²+1=0 gives r=±i."],
+["B) A particular solution for the x term:",["yp₁ = x","yp₁ = Ax+B with A ≠ 1","yp₁ = ½x²","yp₁ = x cos x"],0,"y=x gives y''+y=x exactly."],
+["C) The correct form for the cos x term:",["x(Acos x + Bsin x)","Acos x + Bsin x","Acos x","x²(Acos x + Bsin x)"],0,"cos x is already in yc, so multiply by x."],
+["D) The full particular solution:",["x + ½x sin x","x + ½x cos x","x − ½x sin x","½x² + ½x sin x"],0,"Substitution gives A=0, B=½."]]),
+Q("Q5 · Cauchy–Euler, third order","Consider  x³y''' − 4x²y'' + 8xy' − 8y = 4 ln x ,  x > 0 .",[
+["A) The substitution that gives constant coefficients:",["x = e^{t}","x = e^{2t}","y = e^{t}","x = ln t"],0,"x=e^{t} turns x^{k}y^{(k)} into Θ(Θ−1)…"],
+["B) The transformed equation:",["(Θ³ − 7Θ² + 14Θ − 8)y = 4t","(Θ³ − 5Θ² + 14Θ − 8)y = 4t","(Θ³ − 7Θ² + 8Θ − 8)y = 4t","(Θ³ − 7Θ² + 14Θ − 8)y = 4 ln t"],0,"Θ(Θ−1)(Θ−2) − 4Θ(Θ−1) + 8Θ − 8."],
+["C) The complementary function of the transformed equation:",["C₁e^{t} + C₂e^{2t} + C₃e^{4t}","C₁e^{t} + C₂e^{2t} + C₃e^{3t}","C₁e^{−t} + C₂e^{−2t} + C₃e^{4t}","C₁e^{t} + C₂e^{−4t} + C₃e^{4t}"],0,"r³−7r²+14r−8 = (r−1)(r−2)(r−4)."],
+["D) A particular solution of the transformed equation:",["−½t − 7/8","−½t","½t + 7/8","−¼t − 7/8"],0,"−8A=4 gives A=−½, and 14A−8B=0 gives B=−7/8."],
+["E) The solution in x:",["C₁x + C₂x² + C₃x⁴ − ½ln x − 7/8","C₁x + C₂x² + C₃x⁴ − ½ln x","C₁x + C₂x² + C₃x⁴ + ½ln x + 7/8","C₁x + C₂x^{−2} + C₃x⁴ − ½ln x − 7/8"],0,"Put t = ln x back; −7/8 stays a constant."]]),
+Q("Q6 · Cauchy–Euler with a repeated root","Consider  x²y'' − 3xy' + 4y = 0 ,  x > 0 .",[
+["A) With x = e^{t} the equation becomes:",["(Θ−2)²y = 0","(Θ²+4)y = 0","(Θ−2)(Θ+2)y = 0","(Θ²−2Θ+4)y = 0"],0,"Θ(Θ−1) − 3Θ + 4 = Θ² − 4Θ + 4."],
+["B) The general solution:",["y = (C₁ + C₂ln x)x²","y = C₁x² + C₂x^{−2}","y = C₁x² + C₂x⁴","y = (C₁ + C₂x)x²"],0,"A double root 2 gives x² and x²ln x."],
+["C) The Wronskian of x² and x²ln x:",["x³","x²","2x³","x⁴"],0,"x²(2x ln x + x) − 2x(x²ln x) = x³."],
+["D) The solution with y(1)=1, y'(1)=3:",["x²(1 + ln x)","x²(1 + 2ln x)","x² + x","x²ln x"],0,"C₁=1 and 2C₁+C₂=3 give C₂=1."]]),
+Q("Q7 · Variation of parameters, tan x","Consider  y'' + y = tan x  on (−π/2, π/2), with yp = u₁cos x + u₂sin x .",[
+["A) The Wronskian of the two homogeneous solutions:",["1","−1","cos2x","sin x cos x"],0,"cos²x + sin²x = 1."],
+["B) u₁' =",["−sin x tan x","sin x tan x","−cos x tan x","−tan x"],0,"u₁' = −y₂f/W = −sin x tan x."],
+["C) u₂' =",["sin x","cos x","−sin x","tan x"],0,"u₂' = y₁f/W = cos x tan x."],
+["D) A particular solution:",["−cos x ln|sec x + tan x|","cos x ln|sec x + tan x|","sin x ln|sec x + tan x|","−sin x ln|sec x + tan x|"],0,"u₁ = −ln|sec x+tan x| + sin x and u₂ = −cos x; the sin x terms cancel."]]),
+Q("Q8 · Variation of parameters, sec 2x","Consider  y'' + 4y = sec 2x , with yp = u₁cos2x + u₂sin2x .",[
+["A) The Wronskian of cos2x and sin2x:",["2","1","4","−2"],0,"2cos²2x + 2sin²2x = 2."],
+["B) u₁' =",["−½tan2x","−tan2x","½tan2x","−2tan2x"],0,"u₁' = −sin2x·sec2x/2."],
+["C) u₂' =",["½","1","2","½sec2x"],0,"u₂' = cos2x·sec2x/2 = ½."],
+["D) A particular solution:",["½x sin2x + ¼cos2x ln|cos2x|","½x sin2x − ¼cos2x ln|cos2x|","x sin2x + ¼cos2x ln|cos2x|","½x cos2x + ¼sin2x ln|cos2x|"],0,"u₁ = ¼ln|cos2x| and u₂ = x/2."]]),
+Q("Q9 · Reduction of order","Given that y₁ = x solves  x²y'' + xy' − y = 0 ,  x > 0 .",[
+["A) Substituting y = ux gives:",["x³u'' + 3x²u' = 0","x³u'' + x²u' = 0","x²u'' + xu' − u = 0","x³u'' − 3x²u' = 0"],0,"y'' = u''x + 2u', and the u terms cancel."],
+["B) A second independent solution:",["1/x","x²","ln x","x ln x"],0,"w = u' = Cx^{−3}, so u = C₁x^{−2} + C₂."],
+["C) The Wronskian of x and 1/x:",["−2/x","2/x","1","−2x"],0,"x(−1/x²) − 1(1/x) = −2/x."],
+["D) The solution with y(1)=2, y'(1)=0:",["y = x + 1/x","y = 2x","y = x − 1/x","y = 2/x"],0,"C₁+C₂=2 and −C₁+C₂=0 give C₁=C₂=1."]]),
+Q("Q10 · Wronskian and linear independence","Consider  y₁ = e^{2x} ,  y₂ = e^{−2x} ,  y₃ = cosh 2x .",[
+["A) W(y₁, y₂) =",["−4","4","0","2"],0,"e^{2x}(−2e^{−2x}) − 2e^{2x}e^{−2x} = −4."],
+["B) W(y₁, y₂, y₃) =",["0","−4","4cosh2x","8"],0,"y₃ = ½(y₁+y₂), so the three are dependent."],
+["C) Do y₁, y₂, y₃ form a fundamental set of y'' − 4y = 0?",["No, only two of them are independent","Yes, because W ≠ 0 everywhere","Yes, because the equation has three solutions","No, because a second order equation needs three solutions"],0,"A second order equation has exactly two independent solutions."],
+["D) A fundamental set for y'' − 4y = 0:",["e^{2x}, e^{−2x}","cosh2x, sinh2x, e^{2x}","e^{2x}, e^{2x}","cos2x, sin2x"],0,"Roots ±2; cosh and sinh are combinations of the two exponentials."]]),
+Q("Q11 · Derivatives of the transform","Let  F(s) = L{sin 2t} .",[
+["A) F(s) =",["2/(s²+4)","s/(s²+4)","2/(s²−4)","1/(s²+4)"],0,"Table entry."],
+["B) L{t sin 2t} =",["4s/(s²+4)²","−4s/(s²+4)²","2s/(s²+4)²","4/(s²+4)²"],0,"L{t f(t)} = −F'(s)."],
+["C) L{t² sin 2t} =",["(12s²−16)/(s²+4)³","(16−12s²)/(s²+4)³","(12s²+16)/(s²+4)³","(12s−16)/(s²+4)³"],0,"F''(s) = (12s²−16)/(s²+4)³."],
+["D) L{e^{3t} t² sin 2t} =",["(12(s−3)²−16)/((s−3)²+4)³","(12(s+3)²−16)/((s+3)²+4)³","(12s²−16)/((s−3)²+4)³","(12(s−3)²−16)/((s−3)²+4)²"],0,"First shifting theorem: replace s by s−3."]]),
+Q("Q12 · First shifting and tⁿcosh","Use the first shifting theorem and the derivative rule.",[
+["A) L{cosh 3t} =",["s/(s²−9)","3/(s²−9)","s/(s²+9)","1/(s²−9)"],0,"½[1/(s−3) + 1/(s+3)] = s/(s²−9)."],
+["B) L{t² cosh 3t} =",["1/(s−3)³ + 1/(s+3)³","1/(s−3)³ − 1/(s+3)³","2/(s−3)³ + 2/(s+3)³","½[1/(s−3)³ + 1/(s+3)³]"],0,"½[2/(s−3)³ + 2/(s+3)³]."],
+["C) L{e^{−2t} t²} =",["2/(s+2)³","2/(s−2)³","1/(s+2)³","2/(s+2)²"],0,"Replace s by s+2 in 2/s³."],
+["D) L{e^{−2t} cosh 3t} =",["(s+2)/((s+2)²−9)","(s−2)/((s−2)²−9)","(s+2)/((s+2)²+9)","s/((s+2)²−9)"],0,"Replace s by s+2 in s/(s²−9)."]]),
+Q("Q13 · Division by t","Let  f(t) = (e^{−2t} − e^{−5t})/t .",[
+["A) L{e^{−2t} − e^{−5t}} =",["1/(s+2) − 1/(s+5)","1/(s−2) − 1/(s−5)","1/(s+2) + 1/(s+5)","1/(s+5) − 1/(s+2)"],0,"Linearity and the table."],
+["B) L{f(t)} =",["ln((s+5)/(s+2))","ln((s+2)/(s+5))","(1/5)ln((s+5)/(s+2))","ln(s+5) − ln(s+2) + s"],0,"Division by t: integrate the transform from s to ∞."],
+["C) L{f(t)} at s = 0:",["ln(5/2)","ln(2/5)","ln 5","0"],0,"ln(5/2) from ln((0+5)/(0+2))."],
+["D) ∫₀^∞ f(t) dt =",["ln(5/2)","ln(2/5)","5/2","1/3"],0,"The transform at s = 0 is the integral."]]),
+Q("Q14 · Step functions, piecewise data","Let  f(t) = t²  for 0 < t < 2  and  f(t) = 3  for t > 2 .",[
+["A) f in terms of the unit step:",["t² + (3−t²)u(t−2)","t² + (t²−3)u(t−2)","3 + (t²−3)u(t−2)","t²u(t) + 3u(t−2)"],0,"Add the correction that switches the rule at t = 2."],
+["B) L{(3−t²)u(t−2)} = e^{−2s}·L{…} where the bracket is:",["3 − (t+2)²","3 − t²","3 − (t−2)²","t² − 3"],0,"Replace t by t+2 before shifting."],
+["C) L{(3−t²)u(t−2)} =",["e^{−2s}(−1/s − 4/s² − 2/s³)","e^{−2s}(3/s − 2/s³)","e^{−2s}(1/s + 4/s² + 2/s³)","e^{−2s}(−1/s + 4/s² − 2/s³)"],0,"3 − (t+2)² = −1 − 4t − t²."],
+["D) L{f(t)} =",["2/s³ − e^{−2s}(1/s + 4/s² + 2/s³)","2/s³ + e^{−2s}(1/s + 4/s² + 2/s³)","2/s³ − e^{−2s}(3/s − 2/s³)","3/s − e^{−2s}(2/s³)"],0,"Add L{t²} = 2/s³."]]),
+Q("Q15 · Periodic function","Let  f(t) = t  for 0 < t < 1 , with  f(t+1) = f(t) .",[
+["A) The period T =",["1","2","π","½"],0,"The rule repeats every 1."],
+["B) ∫₀¹ t e^{−st} dt =",["[1 − (1+s)e^{−s}]/s²","[1 − e^{−s}]/s²","[1 + (1+s)e^{−s}]/s²","[1 − (1−s)e^{−s}]/s²"],0,"Integrate by parts once."],
+["C) L{f(t)} =",["[1 − (1+s)e^{−s}]/[s²(1−e^{−s})]","[1 − e^{−s}]/[s(1−e^{−s})]","[1 − (1+s)e^{−s}]/[s(1−e^{−s})]","[1 − (1+s)e^{−s}]/[s²(1+e^{−s})]"],0,"Divide the first-period integral by 1 − e^{−sT}."],
+["D) lim(s→0) s L{f(t)} =",["½","1","0","∞"],0,"This limit is the average value of the sawtooth."]]),
+Q("Q16 · Impulse and the integral rule","Evaluate using the delta function and the rule for the transform of an integral.",[
+["A) ∫₀^∞ δ(t − π/2) sin t dt =",["1","0","−1","π/2"],0,"The delta picks sin(π/2)."],
+["B) L{δ(t−3)} =",["e^{−3s}","e^{3s}","e^{−3s}/s","1/s"],0,"Second shifting applied to δ(t)."],
+["C) L{∫₀^t e^{2τ} dτ} =",["1/[s(s−2)]","1/(s−2)","1/[s(s+2)]","2/[s(s−2)]"],0,"Divide L{e^{2t}} by s."],
+["D) L{∫₀^t e^{−τ} sin τ dτ} =",["1/[s((s+1)²+1)]","1/((s+1)²+1)","1/[s(s²+1)]","1/[s²((s+1)²+1)]"],0,"Divide L{e^{−t} sin t} by s."]]),
+Q("Q17 · Convolution","Use the convolution theorem.",[
+["A) L{f * g} =",["F(s)G(s)","F(s) + G(s)","F(s)/G(s)","F(s)G(s)/s"],0,"The convolution theorem."],
+["B) L⁻¹{s/(s²+1)²} =",["½t sin t","t sin t","½t cos t","sin t cos t"],0,"sin t * cos t = ½t sin t."],
+["C) L⁻¹{1/[s(s²+4)]} =",["¼(1 − cos2t)","½(1 − cos2t)","¼(1 − cos t)","¼ sin 2t"],0,"1 * ½sin2t, integrated."],
+["D) L⁻¹{1/[(s²+1)(s²+4)]} =",["(2sin t − sin2t)/6","(2sin t − sin2t)/3","(sin t − sin2t)/3","(sin2t − 2sin t)/6"],0,"sin t * sin2t = (2sin t − sin2t)/3, then halve."]]),
+Q("Q18 · Inverse Laplace, distinct poles","Let  F(s) = (s²+1)/[s(s−1)(s+2)] .",[
+["A) The coefficient of 1/s:",["−½","½","1","−1"],0,"At s=0: 1/[(−1)(2)]."],
+["B) The coefficient of 1/(s−1):",["2/3","1/3","−2/3","1"],0,"At s=1: 2/(1·3)."],
+["C) The coefficient of 1/(s+2):",["5/6","−5/6","1/6","5/3"],0,"At s=−2: 5/[(−2)(−3)]."],
+["D) f(t) =",["−½ + (2/3)e^{t} + (5/6)e^{−2t}","½ + (2/3)e^{t} + (5/6)e^{−2t}","−½ + (2/3)e^{−t} + (5/6)e^{2t}","(2/3)e^{t} + (5/6)e^{−2t}"],0,"Term by term; f(0)=1 checks."]]),
+Q("Q19 · Inverse Laplace, repeated and complex poles","Find each inverse transform.",[
+["A) L⁻¹{1/(s−5)³} =",["½t²e^{5t}","t²e^{5t}","⅙t³e^{5t}","½t²e^{−5t}"],0,"tⁿ/n! with n = 2."],
+["B) L⁻¹{(s+3)/[(s+2)²+4]} =",["e^{−2t}cos2t + ½e^{−2t}sin2t","e^{−2t}cos2t + e^{−2t}sin2t","e^{2t}cos2t + ½e^{2t}sin2t","e^{−2t}cos2t − ½e^{−2t}sin2t"],0,"Split (s+2) + 1 over the shifted quadratic."],
+["C) L⁻¹{1/(s²+6s+10)} =",["e^{−3t}sin t","e^{3t}sin t","e^{−3t}cos t","e^{−3t}sin3t"],0,"(s+3)² + 1."],
+["D) L⁻¹{(2s+1)/(s²+2s+10)} =",["2e^{−t}cos3t − (1/3)e^{−t}sin3t","2e^{−t}cos3t + (1/3)e^{−t}sin3t","e^{−t}cos3t − 3e^{−t}sin3t","2e^{t}cos3t − (1/3)e^{t}sin3t"],0,"2(s+1) − 1 over (s+1)² + 9."]]),
+Q("Q20 · Second shifting theorem","Use the second shifting theorem.",[
+["A) L⁻¹{e^{−2s}/(s²+4)} =",["½sin2(t−2)·u(t−2)","½sin2t·u(t−2)","sin2(t−2)·u(t−2)","½sin2(t+2)·u(t+2)"],0,"Shift ½sin2t by 2."],
+["B) L⁻¹{e^{−πs}s/(s²+1)} =",["−cos t·u(t−π)","cos t·u(t−π)","−sin t·u(t−π)","cos(t−π)·u(t)"],0,"cos(t−π) = −cos t."],
+["C) L⁻¹{(1 − e^{−2s})/s²} =",["t − (t−2)u(t−2)","t − (t−2)²u(t−2)","t + (t−2)u(t−2)","1 − e^{−2t}"],0,"t minus its own shifted copy."],
+["D) L⁻¹{e^{−s}/s³} =",["½(t−1)²u(t−1)","(t−1)²u(t−1)","⅙(t−1)³u(t−1)","½t²u(t−1)"],0,"Shift ½t² by 1."]]),
+Q("Q21 · Inverse of arctan and log","Use the division-by-t rule in reverse.",[
+["A) L⁻¹{arctan(1/s)} =",["sin t / t","−sin t / t","cos t / t","t sin t"],0,"L{sin t / t} = arctan(1/s)."],
+["B) L⁻¹{arctan(2/s)} =",["sin 2t / t","2 sin 2t / t","sin 2t","sin(t/2)/t"],0,"Same rule with a = 2."],
+["C) L⁻¹{ln[(s+2)/(s+3)]} =",["(e^{−3t} − e^{−2t})/t","(e^{−2t} − e^{−3t})/t","(e^{3t} − e^{2t})/t","1/[(s+2)(s+3)]"],0,"The log ratio is −ln[(s+3)/(s+2)]."],
+["D) f(0⁺) for F(s) = arctan(1/s):",["1","0","∞","½"],0,"sF(s) → 1 as s → ∞."]]),
+Q("Q22 · IVP with a resonant forcing","Solve  y'' + 4y' + 4y = e^{−2t} ,  y(0)=1 ,  y'(0)=0 , by Laplace transforms.",[
+["A) L{y''} =",["s²Y − s","s²Y − 1","s²Y − s − 1","s²Y"],0,"s²Y − s·y(0) − y'(0)."],
+["B) After taking transforms:",["(s+2)²Y = 1/(s+2) + s + 4","(s+2)²Y = 1/(s+2)","(s+2)²Y = s + 4","(s+2)²Y = 1/(s+2) + s"],0,"L{y''+4y'+4y} = (s+2)²Y − s − 4."],
+["C) Y(s) =",["1/(s+2)³ + 1/(s+2) + 2/(s+2)²","1/(s+2)³ + 1/(s+2)","1/(s+2)³ + 2/(s+2)","1/(s+2)² + 1/(s+2)"],0,"(s+4)/(s+2)² = 1/(s+2) + 2/(s+2)²."],
+["D) y(t) =",["e^{−2t}(1 + 2t + ½t²)","e^{−2t}(1 + 2t)","e^{2t}(1 + 2t + ½t²)","e^{−2t}(1 + t + ½t²)"],0,"Invert each term."]]),
+Q("Q23 · IVP with a step forcing","Solve  y'' + y = u(t−1) ,  y(0)=0 ,  y'(0)=0 .",[
+["A) Y(s) =",["e^{−s}/[s(s²+1)]","e^{−s}/(s²+1)","1/[s(s²+1)]","e^{−s}/s²"],0,"L{u(t−1)} = e^{−s}/s, then divide by s²+1."],
+["B) The partial fraction split:",["1/s − s/(s²+1)","1/s + s/(s²+1)","1/s − 1/(s²+1)","1/s² − 1/(s²+1)"],0,"1/[s(s²+1)] = 1/s − s/(s²+1)."],
+["C) y(t) =",["[1 − cos(t−1)]u(t−1)","[1 − cos t]u(t−1)","[1 − sin(t−1)]u(t−1)","cos(t−1)u(t−1)"],0,"Shift by 1."],
+["D) For t > 1, y'(t) =",["sin(t−1)","−sin(t−1)","cos(t−1)","1 − sin(t−1)"],0,"Differentiate 1 − cos(t−1)."]]),
+Q("Q24 · Volterra integral equations","Solve each convolution integral equation.",[
+["A) y(t) = 1 + ∫₀^t y(u)e^{−(t−u)}du :",["y = 1 + t","y = e^{t}","y = 1 + e^{t}","y = 1"],0,"Y = 1/s + Y/(s+1), so Y = (s+1)/s²."],
+["B) f(x) = 1 − ∫₀^x (x−t)f(t)dt :",["f = cos x","f = e^{−x}","f = 1 − x","f = sin x"],0,"F = 1/s − F/s², so F = s/(s²+1)."],
+["C) y(t) = t + ∫₀^t y(u)sin(t−u)du :",["y = t + t³/6","y = t + t²/2","y = e^{t} − 1","y = sin t"],0,"Y = 1/s² + Y/(s²+1), so Y = (s²+1)/s⁴."],
+["D) y(t) = 1 + ∫₀^t y(u)du :",["y = e^{t}","y = 1 + t","y = cosh t","y = 2 − e^{−t}"],0,"Y = 1/s + Y/s, so Y = 1/(s−1)."]]),
+Q("Q25 · Evaluating integrals","Evaluate each integral by reading a transform at a point.",[
+["A) ∫₀^∞ t³e^{−2t} dt =",["3/8","3/4","1/8","6"],0,"Γ(4)/2⁴ = 6/16."],
+["B) ∫₀^∞ e^{−2t}cos3t dt =",["2/13","3/13","2/5","½"],0,"s/(s²+9) at s = 2."],
+["C) ∫₀^∞ e^{−4t}sin2t dt =",["1/10","1/5","2/9","1/8"],0,"2/(s²+4) at s = 4."],
+["D) ∫₀^∞ t e^{−t}sin t dt =",["½","1","0","¼"],0,"2s/(s²+1)² at s = 1."]]),
+Q("Q26 · Initial and final value theorems","Let  F(s) = (5s+2)/(s²+4s+3) .",[
+["A) f(0⁺) =",["5","2","0","∞"],0,"lim(s→∞) sF(s) = 5."],
+["B) f(∞) =",["0","5","2/3","does not exist"],0,"The poles −1 and −3 lie in the left half plane."],
+["C) For G(s) = 2/[s(s+3)], g(∞) =",["2/3","2","0","∞"],0,"lim(s→0) sG(s) = 2/3."],
+["D) For H(s) = 2s/(s²+9), h(∞):",["Does not exist: the poles ±3i are on the imaginary axis","0","2","1"],0,"The final value theorem needs every pole in the left half plane."]]),
+Q("Q27 · RLC circuit, overdamped","A series circuit has L = 1 H, R = 5 Ω, C = ¼ F and a constant source E = 10 V. The charge satisfies  q'' + 5q' + 4q = 10 ,  q(0)=q'(0)=0 .",[
+["A) The damping type:",["Overdamped, R² − 4L/C = 9 > 0","Critically damped","Underdamped","Undamped"],0,"25 − 16 = 9."],
+["B) The roots of the characteristic equation:",["−1 and −4","1 and 4","−2 and −2","−2 ± i"],0,"r² + 5r + 4 = (r+1)(r+4)."],
+["C) The steady-state charge:",["2.5 C","10 C","0.4 C","0"],0,"qp = 10/4."],
+["D) q(t) =",["5/2 − (10/3)e^{−t} + (5/6)e^{−4t}","5/2 + (10/3)e^{−t} − (5/6)e^{−4t}","5/2 − (10/3)e^{−t} − (5/6)e^{−4t}","10 − (10/3)e^{−t} + (5/6)e^{−4t}"],0,"A+B = −5/2 and −A−4B = 0."],
+["E) The current I(t) = q'(t):",["(10/3)(e^{−t} − e^{−4t})","(10/3)(e^{−4t} − e^{−t})","(5/2)(e^{−t} − e^{−4t})","(10/3)e^{−t} + (5/6)e^{−4t}"],0,"Differentiate q."]]),
+Q("Q28 · RLC circuit, underdamped","A series circuit has L = 1 H, R = 4 Ω, C = 1/13 F and no source. With I(0)=0 and I'(0)=13, the current satisfies  I'' + 4I' + 13I = 0 .",[
+["A) The damping type:",["Underdamped, R² − 4L/C = −36 < 0","Overdamped","Critically damped","Undamped"],0,"16 − 52 = −36."],
+["B) The roots of the characteristic equation:",["−2 ± 3i","−2 ± i","−3 ± 2i","−4 ± 3i"],0,"r = (−4 ± √−36)/2."],
+["C) The damped angular frequency:",["3 rad/s","2 rad/s","13 rad/s","√13 rad/s"],0,"It is the imaginary part of the roots."],
+["D) I(t) =",["(13/3)e^{−2t}sin3t","13e^{−2t}sin3t","(13/3)e^{2t}sin3t","e^{−2t}(cos3t + 3sin3t)"],0,"I(0)=0 removes the cosine; 3C₂ = 13."]])
+];
+const MOCK_SEV=[
+Q("Q1 · Domain, range and level curves","Consider f(x,y) = √(9 − x² − y²).",[
+["A) The domain of f is:",["x² + y² ≥ 9","x² + y² ≤ 9","x² + y² < 9","all of ℝ²"],1,"The root needs 9 − x² − y² ≥ 0."],
+["B) The range of f is:",["[0, 3]","(0, 3]","[0, 9]","[−3, 3]"],0,"Largest value √9 = 3 at the origin."],
+["C) The level curves f = c, 0 < c < 3, are:",["Circles of radius 9 − c²","Straight lines y = c","Circles centred at O of radius √(9 − c²)","Parabolas opening upward"],2,"Square: x² + y² = 9 − c²."],
+["D) The graph of f is:",["A paraboloid z = 9 − x² − y²","A cone z = √(x² + y²)","The whole sphere x² + y² + z² = 9","The upper half of the sphere x² + y² + z² = 9, z ≥ 0"],3,"z = √(9 − x² − y²) ≥ 0."]]),
+Q("Q2 · Partial derivatives and Clairaut","Let f(x,y) = x³y² − 4xy³ + 2x.",[
+["A) f_x =",["3x²y² − 4y³ + 2","3x²y² − 12xy² + 2","2x³y − 12xy²","3x²y² − 4y³"],0,"Differentiate in x holding y fixed."],
+["B) f_y =",["2x³y − 4y³","2x³y − 12xy²","6x²y − 12y²","x³y² − 12xy²"],1,"−4xy³ gives −12xy²."],
+["C) f_xx =",["6xy²","6x²y","3x²y²","6xy² − 12y²"],0,"∂/∂x of 3x²y²."],
+["D) f_yy =",["2x³","2x³ − 24xy","2x³ − 12xy","−24xy"],1,"∂/∂y of 2x³y − 12xy²."],
+["E) f_xy =",["6x²y − 12y²","6x²y","6xy² − 12y²","12x²y − 12y²"],0,"Equal to f_yx since both are continuous."]]),
+Q("Q3 · Total differential and linear approximation","Let z = x²y + y³ and p = (1,2).",[
+["A) z_x at p =",["13","4","2","5"],1,"z_x = 2xy = 2(1)(2)."],
+["B) z_y at p =",["4","13","14","7"],1,"z_y = x² + 3y² = 1 + 12."],
+["C) dz at p =",["4dx + 13dy","13dx + 4dy","2xdx + 3y²dy","4dx − 13dy"],0,"dz = z_x dx + z_y dy."],
+["D) Using dz, z(1.02, 1.97) ≈",["9.69","9.31","10.69","9.61"],0,"z(1,2) = 10, dx = 0.02, dy = −0.03: 10 + 0.08 − 0.39."],
+["E) The error of that estimate (true − estimate) to 3 d.p. is about",["0.005","−0.005","0.05","0.0005"],0,"True value 1.0404(1.97) + 7.645373 = 9.694961."]]),
+Q("Q4 · Chain rule","Let w = x² + y² + z² with x = cos t, y = sin t, z = t.",[
+["A) The chain rule gives dw/dt =",["w_x x′ + w_y y′","w_x x′ + w_y y′ + w_z z′","w_x + w_y + w_z","w_t"],1,"w depends on t through all three variables."],
+["B) w_z at a general point =",["2z","2y","z²","1"],0,"∂w/∂z = 2z."],
+["C) dw/dt =",["2t","2t − 2sin t cos t","2t + 1","1"],0,"−2cos t sin t + 2 sin t cos t cancels, leaving 2z z′ = 2t."],
+["D) Since x² + y² = 1, w(t) =",["1 + t²","t²","2 + t²","1 − t²"],0,"cos² + sin² = 1."],
+["E) w″(t) =",["2","2t","0","1"],0,"Differentiate 1 + t² twice."]]),
+Q("Q5 · Gradient and directional derivative","The temperature at (x,y,z) is T = x² + 4y² + 9z². Take p = (1,1,0) and v = 3i + 4k.",[
+["A) ∇T at p =",["2i + 8j","2i + 8j + 18k","i + 4j","2i + 4j"],0,"(2x, 8y, 18z) at z = 0."],
+["B) The unit vector in the direction of v is",["(3i + 4k)/25","(3i + 4k)/5","(3i + 4k)/7","(i + k)/√2"],1,"|v| = √(9 + 16) = 5."],
+["C) The rate of change of T at p in the direction of v is",["6/5","24/5","8","6"],0,"(2i + 8j)·(3i + 4k)/5 = 6/5."],
+["D) The maximum rate of increase of T at p is",["√68","√20","68","√52"],0,"|∇T| = √(4 + 64 + 0)."],
+["E) The direction of maximum increase is",["(i + 4j)/√17","(2i + 8j)/√68 + k","(i + 2j)/√5","j"],0,"∇T/|∇T| = (2i + 8j)/(2√17)."]]),
+Q("Q6 · Directions of a given directional derivative","Let f(x,y) = x² + y² and p = (1,2).",[
+["A) ∇f at p =",["i + 2j","2i + 4j","2i + 2j","4i + 2j"],1,"(2x, 2y) at (1,2)."],
+["B) |∇f| at p =",["2√5","√5","20","4√2"],0,"√(4 + 16) = 2√5 ≈ 4.47."],
+["C) The direction in which f increases most rapidly at p is",["(i + 2j)/√5","(2i + j)/√5","(i + j)/√2","−j"],0,"Unit vector along ∇f."],
+["D) The directions u in which D_u f = 0 are",["±(2i − j)/√5","±(i − 2j)/√5","±j","none, since |∇f| ≠ 0"],0,"2u₁ + 4u₂ = 0 ⇒ u₁ = −2u₂."],
+["E) One direction u with D_u f = 4 is",["j","i","(i + j)/√2","−j"],0,"u = j gives 2(0) + 4(1) = 4."]]),
+Q("Q7 · Implicit differentiation and tangent plane","The surface S is x²yz + 3y² = 2xz² − 8z and p = (1,2,−1) lies on it.",[
+["A) With F = x²yz + 3y² − 2xz² + 8z, F_z at p =",["14","−14","2","8"],0,"x²y − 4xz + 8 = 2 + 4 + 8."],
+["B) z_x at p =",["3/7","−3/7","7/3","−11/14"],0,"z_x = −F_x/F_z = −(−6)/14."],
+["C) z_y at p =",["−11/14","11/14","−6/14","−14/11"],0,"z_y = −F_y/F_z = −11/14."],
+["D) A normal vector to S at p is proportional to",["−6i + 11j + 14k","6i + 11j − 14k","2i + 12j + 8k","i + 2j − k"],0,"Normal is ∇F at p."],
+["E) The tangent plane to S at p is",["6x − 11y − 14z = 2","−6x + 11y + 14z = 2","6x + 11y + 14z = 0","−6x + 11y − 14z = 2"],1,"F_x(x−1) + F_y(y−2) + F_z(z+1) = 0."]]),
+Q("Q8 · Local extrema","Let f(x,y) = x³ − 3xy + y³.",[
+["A) The critical points of f are",["(0,0) and (1,1)","(0,0) only","(1,1) only","(0,0) and (−1,−1)"],0,"y = x² and x = y² ⇒ x = x⁴."],
+["B) D = f_xx f_yy − f_xy² at (0,0) equals",["−9","9","0","−3"],0,"36xy − 9 at the origin."],
+["C) The point (0,0) is",["A local minimum","A local maximum","A saddle point","Not a critical point"],2,"D < 0 means a saddle."],
+["D) The point (1,1) is",["A saddle point","A local minimum with f = −1","A local maximum with f = −1","A local minimum with f = 1"],1,"D = 27 > 0 and f_xx = 6 > 0; f(1,1) = −1."],
+["E) f_xy =",["−3","3","6x","6y"],0,"∂/∂y of 3x² − 3y."]]),
+Q("Q9 · Divergence, curl and conservative fields","Let F = y²z³ i + 2xyz³ j + 3xy²z² k.",[
+["A) div F =",["2xz³ + 6xy²z","0","2yz³ + 3xy²z","6xyz²"],0,"Sum the three partial derivatives."],
+["B) curl F =",["6xyz² j","2yz³ k","0","2xz³ i"],2,"Each component cancels: 6xyz² − 6xyz² and so on."],
+["C) F is",["Incompressible but not conservative","Conservative but not incompressible","Both incompressible and conservative","Neither"],1,"curl F = 0 but div F ≠ 0."],
+["D) A potential function φ with F = ∇φ is",["xy²z³","x²y²z³","y²z³ + c","xyz"],0,"φ_x = y²z³, φ_y = 2xyz³, φ_z = 3xy²z²."]]),
+Q("Q10 · Irrotational field with unknown constants","Let V = (2x − y + az) i + (bx + y − 2z) j + (3x + cy + z) k and C be the straight segment from (0,0,0) to (1,2,3).",[
+["A) For V to be irrotational, b must be",["−1","1","2","0"],0,"P_y = −1 must equal Q_x = b."],
+["B) For V to be irrotational, a must be",["3","−3","2","1"],0,"P_z = a must equal R_x = 3."],
+["C) For V to be irrotational, c must be",["−2","2","−1","3"],0,"Q_z = −2 must equal R_y = c."],
+["D) With those values, φ =",["x² − xy + 3xz + y²/2 − 2yz + z²/2","x² + xy + 3xz + y² + z²","x² − xy + 3xz + y²/2 + 2yz + z²/2","2x² − xy + 3xz + y² − 2yz"],0,"Integrate V_x, then match V_y and V_z."],
+["E) Then ∫_c V·dr =",["5/2","−5/2","0","15/2"],0,"φ(1,2,3) − φ(0,0,0) = 1 − 2 + 9 + 2 − 12 + 4.5."]]),
+Q("Q11 · Differentiation under the integral sign","Given ∫₀^∞ e^{−x²} dx = √π/2.",[
+["A) Substituting x = u√a gives ∫₀^∞ e^{−ax²} dx =",["(1/2)√(π/a)","√(π/a)","(1/2)√(πa)","√π/(2a)"],0,"dx = du/√a pulls out 1/√a."],
+["B) Differentiating with respect to a gives ∫₀^∞ x² e^{−ax²} dx =",["(1/4)√π a^{−3/2}","(1/2)√π a^{−1/2}","(1/4)√π a^{−5/2}","(1/2)√π a^{−3/2}"],0,"−d/da of (1/2)√π a^{−1/2}."],
+["C) Hence ∫₀^∞ x² e^{−x²} dx =",["√π/4","√π/2","√π","1/2"],0,"Put a = 1 in (B)."],
+["D) ∫₀^∞ e^{−ax} sin bx dx =",["b/(a² + b²)","a/(a² + b²)","1/(a² + b²)","b/(a² − b²)"],0,"Standard Laplace-type integral."],
+["E) Differentiating (D) with respect to a gives ∫₀^∞ x e^{−ax} sin bx dx =",["2ab/(a² + b²)²","b/(a² + b²)²","2a/(a² + b²)²","2ab/(a² + b²)"],0,"−d/da of b(a² + b²)^{−1}."]]),
+Q("Q12 · Double integral and change of order","Consider I = ∫₀¹ ∫_{√y}^{1} e^{x³} dx dy.",[
+["A) The region of integration is",["0 ≤ y ≤ x², 0 ≤ x ≤ 1","0 ≤ y ≤ x, 0 ≤ x ≤ 1","x² ≤ y ≤ 1, 0 ≤ x ≤ 1","0 ≤ y ≤ √x, 0 ≤ x ≤ 1"],0,"√y ≤ x means y ≤ x²."],
+["B) After reversing the order, the inner integral is",["x² e^{x³}","e^{x³}","(1 − x²) e^{x³}","x e^{x³}"],0,"∫₀^{x²} e^{x³} dy since the integrand is free of y."],
+["C) Hence I =",["(e − 1)/3","e − 1","(e + 1)/3","e/3"],0,"∫₀¹ x² e^{x³} dx with u = x³."],
+["D) Numerically I ≈",["0.573","1.718","0.191","1.000"],0,"1.71828/3."]]),
+Q("Q13 · Double integral in polar coordinates","Let D be the disc x² + y² ≤ 1 and I = ∬_D e^{−x²−y²} dA.",[
+["A) In polar coordinates dA =",["dr dθ","r dr dθ","r² dr dθ","r dθ dr"],1,"The area element carries the Jacobian r."],
+["B) The limits are",["0 ≤ r ≤ 1, 0 ≤ θ ≤ π","0 ≤ r ≤ 1, 0 ≤ θ ≤ 2π","0 ≤ r ≤ 2π, 0 ≤ θ ≤ 1","−1 ≤ r ≤ 1, 0 ≤ θ ≤ 2π"],1,"The disc is a full circle of radius 1."],
+["C) After substitution, e^{−x²−y²} becomes",["e^{−r}","e^{−r²}","e^{−r²} r","e^{−1}"],1,"x² + y² = r²."],
+["D) I =",["π(1 − 1/e)","2π(1 − 1/e)","π e","π/2"],0,"2π∫₀¹ e^{−r²} r dr = π(1 − e^{−1})."],
+["E) Since e^{−1} ≤ e^{−y²} ≤ 1 on D, an estimate is",["π/e ≤ I ≤ π","1 ≤ I ≤ π","π/e ≤ I ≤ e","0 ≤ I ≤ π/2"],0,"Multiply the bounds by the area π."]]),
+Q("Q14 · Triple integral over a tetrahedron","Let R be the tetrahedron x = 0, y = 0, z = 0, x/a + y/b + z/c = 1 with a,b,c > 0. Consider ∭_R 2z dV.",[
+["A) The limits in z are",["0 ≤ z ≤ c(1 − x/a − y/b)","0 ≤ z ≤ c","0 ≤ z ≤ 1 − x − y","c ≤ z ≤ 1"],0,"Solve the plane for z."],
+["B) The inner integral ∫ 2z dz gives",["c²(1 − x/a − y/b)²","2c(1 − x/a − y/b)","c(1 − x/a − y/b)²","2c²(1 − x/a − y/b)"],0,"z² evaluated at the two limits."],
+["C) With u = x/a, v = y/b the Jacobian dx dy =",["ab du dv","du dv","(a + b) du dv","ab u v du dv"],0,"x = au, y = bv."],
+["D) ∫∫_Δ (1 − u − v)² du dv over the triangle u,v ≥ 0, u + v ≤ 1 equals",["1/12","1/6","1/3","1/2"],0,"∫₀¹ (1−u)³/3 du."],
+["E) With a = 1, b = 2, c = 3 the integral equals",["3/2","1/2","9","6"],0,"c²ab/12 = 9·2/12."]]),
+Q("Q15 · Cylindrical coordinates","Let S be the solid bounded by the cone z = √(x² + y²) and the planes z = 0 and z = 2.",[
+["A) In cylindrical coordinates S is described by",["0 ≤ r ≤ 2, 0 ≤ θ ≤ 2π, r ≤ z ≤ 2","0 ≤ r ≤ 2, 0 ≤ θ ≤ 2π, 0 ≤ z ≤ r","0 ≤ r ≤ 4, 0 ≤ θ ≤ 2π, 0 ≤ z ≤ 2","0 ≤ r ≤ 2, 0 ≤ θ ≤ π, 0 ≤ z ≤ 2"],0,"z ≥ √(x²+y²) becomes z ≥ r."],
+["B) The cone z = √(x² + y²) has semi-vertical angle",["π/6","π/4","π/3","π/2"],1,"z = r corresponds to φ = π/4."],
+["C) In spherical coordinates the upper limit of ρ is",["2 sec φ","2 cos φ","2 sin φ","2 csc φ"],0,"ρ cos φ ≤ 2 on the plane z = 2."],
+["D) The volume of S is",["8π/3","4π/3","16π/3","2π"],0,"2π∫₀²(2 − r)r dr."],
+["E) The lateral surface area of the cone is",["4π√2","2π√2","4π","8π"],0,"π r ℓ with r = 2 and ℓ = 2√2."]]),
+Q("Q16 · Spherical coordinates","Let E be the solid inside x² + y² + z² = z and above the cone z = √(x² + y²).",[
+["A) In spherical coordinates the sphere x² + y² + z² = z becomes",["ρ = cos φ","ρ = sin φ","ρ = 1","ρ = cos θ"],0,"ρ² = ρ cos φ."],
+["B) The cone z = √(x² + y²) becomes",["φ = π/6","φ = π/4","φ = π/3","θ = π/4"],1,"tan φ = 1."],
+["C) The limits of E are",["0 ≤ ρ ≤ cos φ, 0 ≤ φ ≤ π/4, 0 ≤ θ ≤ 2π","0 ≤ ρ ≤ 1, 0 ≤ φ ≤ π/4, 0 ≤ θ ≤ 2π","0 ≤ ρ ≤ cos φ, 0 ≤ φ ≤ π/2, 0 ≤ θ ≤ 2π","0 ≤ ρ ≤ cos φ, 0 ≤ φ ≤ π/4, 0 ≤ θ ≤ π"],0,"ρ runs from the origin to the sphere."],
+["D) dV in spherical coordinates is",["ρ² sin φ dρ dφ dθ","ρ sin φ dρ dφ dθ","ρ² cos φ dρ dφ dθ","ρ² dρ dφ dθ"],0,"Jacobian of spherical coordinates."],
+["E) The volume of E is",["π/8","π/4","π/16","π/2"],0,"2π∫₀^{π/4} (cos³φ/3) sin φ dφ."]]),
+Q("Q17 · Change of variables and Jacobians","Let D be the ellipse x²/4 + y²/9 ≤ 1.",[
+["A) With x = 2r cos θ, y = 3r sin θ, the Jacobian ∂(x,y)/∂(r,θ) =",["6r","6","r","6r²"],0,"(2)(3) r."],
+["B) The ellipse becomes",["0 ≤ r ≤ 1, 0 ≤ θ ≤ 2π","0 ≤ r ≤ 2, 0 ≤ θ ≤ 2π","0 ≤ r ≤ 3, 0 ≤ θ ≤ π","0 ≤ r ≤ 1, 0 ≤ θ ≤ π"],0,"x²/4 + y²/9 = r²."],
+["C) The area of the ellipse is",["6π","12π","4π","36π"],0,"πab = π(2)(3)."],
+["D) With u = x + y, v = x − y, the area scale factor |∂(x,y)/∂(u,v)| =",["1/2","2","1/4","1"],0,"x = (u+v)/2, y = (u−v)/2 gives |J| = 1/2."],
+["E) Hence ∬_D (x²/4 + y²/9) dA =",["3π","6π","π","12π"],0,"∫₀^{2π}∫₀¹ r²·6r dr dθ = 2π·6/4."]]),
+Q("Q18 · Mass and centre of mass","A lamina occupies the region bounded by y = x² and y = 4, with density ρ(x,y) = x.",[
+["A) The mass m =",["4","8","16/3","2"],0,"∫₀² x(4 − x²) dx."],
+["B) The moment about the y-axis, M_y = ∬ x ρ dA =",["64/15","16/15","32/5","8/3"],0,"∫₀² x²(4 − x²) dx."],
+["C) x̄ = M_y/m =",["16/15","8/5","4/3","1"],0,"(64/15)/4."],
+["D) The moment about the x-axis, M_x =",["32/3","8","16/3","64/15"],0,"∫₀² x(16 − x⁴)/2 dx."],
+["E) ȳ = M_x/m =",["8/3","4/3","2","16/3"],0,"(32/3)/4."]]),
+Q("Q19 · Surface area and surface integrals","Let S be the part of the paraboloid z = x² + y² above the disc D: x² + y² ≤ 1.",[
+["A) For a surface z = g(x,y), dS =",["√(1 + g_x² + g_y²) dA","(1 + g_x + g_y) dA","√(g_x² + g_y²) dA","g_x g_y dA"],0,"The area element is |r_x × r_y| dA."],
+["B) For this S, dS =",["√(1 + 4r²) r dr dθ","√(1 + 4r²) dr dθ","2r dr dθ","√(1 + 2r²) r dr dθ"],0,"g_x = 2x, g_y = 2y, so 1 + 4(x²+y²) = 1 + 4r²."],
+["C) The area of S is",["(π/6)(5√5 − 1)","(π/3)(5√5 − 1)","2π(5√5 − 1)","π/4"],0,"2π∫₀¹ r√(1+4r²) dr."],
+["D) Numerically that area is about",["5.33","3.14","10.66","1.33"],0,"(11.180 − 1)π/6."],
+["E) If instead z = x + y over the unit disc, the area would be",["π√3","π","2π","π√2"],0,"dS = √3 dA and the disc has area π."]]),
+Q("Q20 · Flux of a vector field","Let F = x i + y j + z k and S be the sphere x² + y² + z² = 4 with outward normal.",[
+["A) On S the unit normal is",["(x i + y j + z k)/2","(x i + y j + z k)/4","k","(x i + y j + z k)/√2"],0,"n = r/|r| with |r| = 2."],
+["B) On S, F · n =",["2","4","8","1"],0,"(r · r)/2 = 4/2."],
+["C) The outward flux ∬_S F · n dS =",["32π","16π","8π","4π"],0,"2 × surface area 4π(2)²."],
+["D) By the divergence theorem the same flux is ∭ 3 dV =",["32π","32π/3","16π/3","128π/3"],0,"div F = 3 and the ball has volume 32π/3."],
+["E) The flux of F through the upper hemisphere alone (z ≥ 0, outward) is",["16π","32π","8π","0"],0,"Half the total, by symmetry."]]),
+Q("Q21 · Work and path independence","Let F = 2xy i + (x² + 3y²) j.",[
+["A) Since P_y = 2x and Q_x = 2x, the field is",["Conservative","Irrotational only in the plane, so not conservative","Neither conservative nor irrotational","Incompressible"],0,"Equal cross partials on a simply connected region."],
+["B) A potential function φ with ∇φ = F is",["x²y + y³","xy² + y³","x²y + y²","x²y² + y³"],0,"φ_x = 2xy and φ_y = x² + 3y²."],
+["C) The work done by F from (0,0) to (1,1) is",["2","0","1","4"],0,"φ(1,1) − φ(0,0)."],
+["D) Computing along y = x² directly gives",["2","1","4/3","3"],0,"∫₀¹ (4x³ + 6x⁵) dx = 1 + 1."],
+["E) The work around the closed circle x² + y² = 1 is",["0","2π","π","1"],0,"The field is conservative, so every closed loop gives 0."]]),
+Q("Q22 · Green's theorem","Let F = (x² − y) i + (x + y²) j and C be the circle x² + y² = 1 taken counterclockwise.",[
+["A) Q_x − P_y =",["2","0","2x","−2"],0,"Q_x = 1 and P_y = −1."],
+["B) ∬_D (Q_x − P_y) dA over the disc =",["2π","π","4π","0"],0,"2 × area π."],
+["C) Hence ∮_C (x² − y) dx + (x + y²) dy =",["2π","π","0","−2π"],0,"Green's theorem equates the two sides."],
+["D) Also ∮_C x dy =",["π","2π","0","π/2"],0,"∫₀^{2π} cos²t dt."],
+["E) Green's theorem gives the area of D as",["½∮_C (x dy − y dx)","∮_C (x dx + y dy)","∬_D div F dA","∮_C (P dy − Q dx)"],0,"The standard area formula."]]),
+Q("Q23 · Stokes' theorem","Let F = y i + z j + x k and S be the triangle x + y + z = 1 in the first octant, oriented upward.",[
+["A) curl F =",["−i − j − k","i + j + k","0","−i + j − k"],0,"(R_y − Q_z, P_z − R_x, Q_x − P_y) = (−1,−1,−1)."],
+["B) A unit normal to S consistent with the upward orientation is",["(i + j + k)/√3","(−i − j − k)/√3","k","(i + j + k)"],0,"The plane x + y + z = 1 has normal (1,1,1)."],
+["C) (curl F) · n =",["−√3","√3","−3","0"],0,"(−3)/√3."],
+["D) The area of the triangle is",["√3/2","1/2","√3","3/2"],0,"An equilateral triangle of side √2."],
+["E) The circulation ∮_C F · dr around the boundary is",["−3/2","3/2","0","−3"],0,"Stokes: flux = (curl F · n) × area = −3/2."]]),
+Q("Q24 · Divergence theorem","Let F = x³ i + y³ j + z³ k and S be the unit sphere x² + y² + z² = 1 with outward normal.",[
+["A) div F =",["3(x² + y² + z²)","3","x² + y² + z²","3x²y²z²"],0,"Differentiate each cube."],
+["B) On S, F · n =",["x⁴ + y⁴ + z⁴","1","x² + y² + z²","3"],0,"F · r with |r| = 1."],
+["C) By symmetry ∬_S x⁴ dS =",["4π/5","4π/3","π/5","12π/5"],0,"(3π/4)(16/15) from the standard parametrisation."],
+["D) The flux ∬_S F · n dS =",["12π/5","4π/5","4π","12π"],0,"Three times 4π/5."],
+["E) ∭_R 3(x²+y²+z²) dV over the unit ball equals",["12π/5","4π/5","4π","12π"],0,"3∫ρ⁴ sin φ dρ dφ dθ = 3(4π)(1/5), agreeing with (D)."]]),
+Q("Q25 · Circulation by Stokes' theorem","Let F = z i + x j + y k and S be the disc x² + y² ≤ 4 in the plane z = 1, oriented upward, with boundary C.",[
+["A) curl F =",["i + j + k","−i − j − k","k","2i + 2j + 2k"],0,"(R_y − Q_z, P_z − R_x, Q_x − P_y) = (1,1,1)."],
+["B) For this flat surface n = k and dS = dA, so (curl F) · n =",["1","0","3","√3"],0,"Only the k-component survives."],
+["C) Hence ∮_C F · dr =",["4π","2π","8π","0"],0,"1 × area of the disc = 4π."],
+["D) Directly, ∮_C F · dr = ∫₀^{2π} (−2 sin t + 4 cos² t) dt =",["4π","0","2π","−4π"],0,"The sine term vanishes and ∫cos² = π."],
+["E) With the opposite (downward) orientation the circulation would be",["−4π","4π","0","−2π"],0,"Reversing n reverses the boundary orientation."]]),
+Q("Q26 · Flux by the divergence theorem","Let F = x i + y j + z² k and S be the closed surface of the cylinder x² + y² ≤ 1, 0 ≤ z ≤ 2, with outward normal.",[
+["A) div F =",["2 + 2z","2z","2","1 + 2z"],0,"1 + 1 + 2z."],
+["B) In cylindrical coordinates dV =",["r dz dr dθ","dz dr dθ","r² dz dr dθ","r dz dθ"],0,"The Jacobian is r."],
+["C) ∭_R div F dV =",["8π","4π","16π","2π"],0,"π∫₀²(2 + 2z) dz = π(4 + 4)."],
+["D) The flux through the top disc z = 2 is",["4π","2π","8π","0"],0,"F · n = z² = 4 there, times area π."],
+["E) The flux through the curved side plus the bottom is",["4π","0","8π","2π"],0,"On the side F · n = x²+y² = 1 over area 4π; on the bottom F · n = −z² = 0."]]),
+Q("Q27 · Circulation and area by Green's theorem","Let C be the ellipse x²/4 + y² = 1, taken counterclockwise, and F = (3x − 5y) i + (x + 4y) j.",[
+["A) Q_x − P_y =",["6","−2","2","−6"],0,"1 − (−5)."],
+["B) The area enclosed by C is",["2π","4π","π","8π"],0,"πab with a = 2, b = 1."],
+["C) ∮_C (3x − 5y) dx + (x + 4y) dy =",["12π","6π","2π","24π"],0,"6 × area."],
+["D) Using A = ½∮_C (x dy − y dx) gives",["2π","4π","π","12π"],0,"It must reproduce the area of the ellipse."],
+["E) Traversed clockwise, the circulation would be",["−12π","12π","0","−2π"],0,"Reversing the path changes the sign."]]),
+Q("Q28 · Choosing the right theorem","Let F = x i + y j + z k and consider the closed surface S of the cube 0 ≤ x, y, z ≤ 1, oriented outward.",[
+["A) The flux across the closed surface is best found with",["The divergence theorem","Green's theorem","Stokes' theorem","Direct surface integrals on all six faces"],0,"S is closed and encloses a solid."],
+["B) div F =",["3","1","0","3xyz"],0,"1 + 1 + 1."],
+["C) The outward flux across S is",["3","1","6","0"],0,"3 × volume 1."],
+["D) The flux of F through the top face z = 1 only (outward) is",["1","3","0","1/3"],0,"F · n = z = 1 and the face has area 1."],
+["E) For the divergence theorem to apply, the orientation of S must be",["Outward","Inward","Either, since the theorem fixes the sign","Given by the right-hand rule on the boundary curve"],0,"The theorem is stated with the outward normal."]]),
+];
+const MOCKS=[['Mock · Differential (28)',MOCK_DIFF],['Mock · Severals (28)',MOCK_SEV]];
+
+/* =========================================================
+   Apricot Cat interface layer
+   (the question bank and mock exams above are unchanged)
+   ========================================================= */
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+const shuffle=(o,c)=>{const idx=o.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return{o:idx.map(i=>o[i]),c:idx.indexOf(c)}};
+let cur=null;
+function build(parts){return parts.map(p=>{const s=shuffle(p[1],p[2]);return{p:p[0],o:s.o,c:s.c,e:p[3],sel:-1}})}
+
+/* ---------- Mascot: one cat, several expressions ---------- */
+const CAT_EYES={
+ calm:'<path d="M18.5 35.6Q23 31.6 27.5 35.6Q23 38.8 18.5 35.6Z" fill="#302C29"/><path d="M36.5 35.6Q41 31.6 45.5 35.6Q41 38.8 36.5 35.6Z" fill="#302C29"/><circle cx="24.4" cy="35" r=".9" fill="#F7F1E7"/><circle cx="42.4" cy="35" r=".9" fill="#F7F1E7"/>',
+ content:'<path d="M18.5 36.2Q23 31.8 27.5 36.2M36.5 36.2Q41 31.8 45.5 36.2" fill="none" stroke="#302C29" stroke-width="1.9" stroke-linecap="round"/>',
+ focus:'<path d="M18.5 35.9Q23 33.6 27.5 35.9Q23 37.8 18.5 35.9Z" fill="#302C29"/><path d="M36.5 35.9Q41 33.6 45.5 35.9Q41 37.8 36.5 35.9Z" fill="#302C29"/><path d="M18 31.8L27.5 30.6M36.5 30.6L46 31.8" stroke="#302C29" stroke-width="1.3" stroke-linecap="round"/>'
+};
+const catHeadParts=m=>'<path d="M10 33L12 6L29.5 17.4Q32 17 34.5 17.4L52 6L54 33Q56 41 52 48Q46 58 32 58.5Q18 58 12 48Q8 41 10 33Z" fill="#E99A57"/>'
+ +'<path d="M14.5 12L14.5 24L23.5 17Z" fill="#D47C3F" opacity=".8"/><path d="M49.5 12L49.5 24L40.5 17Z" fill="#D47C3F" opacity=".8"/>'
+ +'<path d="M21 47Q32 40.5 43 47Q41 55 32 55.8Q23 55 21 47Z" fill="#F7E4CE"/>'
+ +'<path d="M32 20.5V27.5M27.5 21.5L28.4 26.5M36.5 21.5L35.6 26.5" stroke="#D47C3F" stroke-width="1.6" stroke-linecap="round" fill="none"/>'
+ +(CAT_EYES[m]||CAT_EYES.calm)
+ +'<path d="M29.6 42.8H34.4L32 45.6Z" fill="#302C29" stroke="#302C29" stroke-width="1" stroke-linejoin="round"/>'
+ +'<path d="M32 45.6V47.4M32 47.4Q29.8 49.4 27.6 47.8M32 47.4Q34.2 49.4 36.4 47.8" stroke="#302C29" stroke-width="1.2" fill="none" stroke-linecap="round"/>'
+ +'<path d="M10.5 41C8 38.6 5 43.4 2 41M10.5 45.4C8 43 5 47.8 2 45.4M53.5 41C56 38.6 59 43.4 62 41M53.5 45.4C56 43 59 47.8 62 45.4" stroke="#D47C3F" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+const catHead=(m,c)=>'<svg class="'+(c||'')+'" viewBox="0 0 64 64" role="img" aria-label="Apricot Cat">'+catHeadParts(m)+'</svg>';
+const catFull=()=>'<svg viewBox="0 0 290 280" role="img" aria-label="Apricot Cat sitting beside a decaying exponential curve">'
+ +'<g fill="none" stroke-linecap="round"><path d="M24 22V252H274" stroke="var(--bd)" stroke-width="2.4"/>'
+ +'<path d="M24 36C42 150 92 236 154 246S240 250 272 250" stroke="#E99A57" stroke-width="2.4" opacity=".55" stroke-dasharray="1 7"/>'
+ +'<path d="M70 252v6M116 252v6M162 252v6M208 252v6M254 252v6" stroke="var(--bd)" stroke-width="2"/></g>'
+ +'<circle cx="24" cy="36" r="5" fill="#D47C3F"/>'
+ +'<g transform="translate(30 0)">'
+ +'<path d="M176 242C228 246 240 198 214 170" fill="none" stroke="#E99A57" stroke-width="15" stroke-linecap="round"/>'
+ +'<path d="M88 118Q130 106 172 118L190 238Q190 252 176 252H84Q70 252 70 238Z" fill="#E99A57"/>'
+ +'<path d="M114 124Q130 134 146 124L152 198Q130 208 108 198Z" fill="#F7E4CE"/>'
+ +'<path d="M110 198V242M150 198V242" stroke="#D47C3F" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>'
+ +'<path d="M76 222Q84 192 102 202" fill="none" stroke="#D47C3F" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>'
+ +'<path d="M184 222Q176 192 158 202" fill="none" stroke="#D47C3F" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>'
+ +'<rect x="98" y="236" width="32" height="17" rx="8.5" fill="#F7E4CE"/><rect x="130" y="236" width="32" height="17" rx="8.5" fill="#F7E4CE"/>'
+ +'<g transform="translate(69.2 10) scale(1.9)">'+catHeadParts('calm')+'</g></g></svg>';
+document.querySelectorAll('[data-mark]').forEach(e=>e.innerHTML=catHead('calm','mark'));
+
+/* ---------- Icons ---------- */
+const ICONS={
+ home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',
+ first:'<path d="M4 20V4M4 20h16"/><path d="M7 16c4 0 6-2 8-6s2-4 3-4"/>',
+ higher:'<path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+ vary:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ laplace:'<path d="M4 12h13M13 7l5 5-5 5"/>',
+ inverse:'<path d="M20 12H7M11 7l-5 5 5 5"/>',
+ conv:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
+ integral:'<path d="M15 4c-2.5 0-3 1.5-3 3.5v9c0 2-.5 3.5-3 3.5"/>',
+ initfinal:'<circle cx="5" cy="17" r="2"/><circle cx="19" cy="7" r="2"/><path d="M7 16c5-1 7-6 10-8"/>',
+ solve:'<path d="M3 12c3-8 6-8 9 0s6 8 9 0"/>',
+ rlc:'<path d="M2 12h4l2-5 4 10 4-10 2 5h4"/>',
+ exam:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+ count:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>'
+};
+const ic=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[k]||ICONS.grid)+'</svg>';
+
+/* ---------- Section metadata (descriptions follow the actual question topics) ---------- */
+const META={
+ "Higher Order":{icon:'higher',desc:'Constant coefficients, resonance, undetermined coefficients, Wronskians and reduction of order.'},
+ "Variation of Parameters & Cauchy–Euler":{icon:'vary',desc:'Variation of parameters and Euler equations with real, repeated and complex roots.'},
+ "Laplace Transform":{icon:'laplace',desc:'Shifting theorems, step and periodic functions, and transforms of derivatives and integrals.'},
+ "Inverse Laplace Transform":{icon:'inverse',desc:'Partial fractions, shifts, completing the square and convolution.'},
+ "Convolution & Integral Equations":{icon:'conv',desc:'Convolution integrals, the convolution theorem and Volterra equations.'},
+ "Applications › Evaluating Integrals":{icon:'integral',desc:'Evaluate integrals with Laplace transforms.'},
+ "Applications › Initial & Final Value":{icon:'initfinal',desc:'Initial and final value theorems applied to transforms.'},
+ "Applications › Solving DEs":{icon:'solve',desc:'Solve initial value problems with the Laplace transform, including impulses and resonance.'},
+ "Applications › RLC Circuits":{icon:'rlc',desc:'Circuit and spring–mass problems: critical, over- and underdamped cases.'}
+};
+const MOCK_META={
+ 'Mock · Differential (28)':'A full-length simulation covering ODE methods, Laplace techniques and applications.',
+ 'Mock · Severals (28)':'A full-length simulation on partial derivatives, multiple integrals and vector calculus.'
+};
+
+/* ---------- Navigation helpers ---------- */
+const dispName=k=>k.indexOf('›')>=0?k.split('›').pop().trim():k;
+const cleanMock=n=>n.replace(/\s*\(\d+\)\s*$/,'');
+const nPartsOf=arr=>arr.reduce((a,g)=>a+g.p.length,0);
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const side=document.getElementById('side'),scrim=document.getElementById('scrim'),menuBtn=document.getElementById('menuBtn');
+function openMenu(){side.classList.add('open');scrim.classList.add('show');document.body.classList.add('lock');menuBtn.setAttribute('aria-expanded','true')}
+function closeMenu(){side.classList.remove('open');scrim.classList.remove('show');document.body.classList.remove('lock');menuBtn.setAttribute('aria-expanded','false')}
+menuBtn.onclick=()=>side.classList.contains('open')?closeMenu():openMenu();
+scrim.onclick=closeMenu;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+window.addEventListener('resize',()=>{if(window.innerWidth>900)closeMenu()});
+function setActive(n){[...nav.querySelectorAll('button')].forEach(b=>{const on=b.dataset.n===n;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+const smooth=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+
+/* ---------- Question / exam view ---------- */
+function show(name,groups,mock){
+ cur=name;setActive(name);closeMenu();
+ main.innerHTML='';
+ const isApp=name.indexOf('›')>=0;
+ const total=groups.reduce((a,g)=>a+g.parts.length,0);
+ const head=document.createElement('header');head.className='sec-head'+(mock?' mock':'');
+ const metaLine=plural(groups.length,'question')+' · '+plural(total,'part');
+ if(mock){
+  head.innerHTML='<div class="mh-top"><div><div class="eyebrow">Mock Exam</div><h2>'+cleanMock(name)+'</h2><p class="meta">'+metaLine+'</p></div>'+catHead('focus','mh-cat')+'</div>'
+   +'<p class="mh-note">Exam simulation: answers stay hidden until you press <b>Check all</b> or <b>Show solutions</b>.</p>'
+   +'<div class="chips-l">Jump to question</div><div class="chips" id="chips"></div>';
+ }else{
+  head.innerHTML='<div class="eyebrow">'+(isApp?'Applications':'Question Bank')+'</div><h2>'+dispName(name)+'</h2><p class="meta">'+metaLine+'</p>';
+ }
+ main.appendChild(head);
+ const bar=document.createElement('div');bar.className='bar';
+ bar.innerHTML='<div class="bar-actions"><button class="btn" id="chk">Check all</button><button class="btn g" id="rev">Show solutions</button><button class="btn g" id="rst">Retry</button></div>'
+  +'<div class="prog"><span id="pg"></span><div class="tr"><i id="pgb"></i></div></div><span class="score" id="sc" aria-live="polite"></span>';
+ main.appendChild(bar);
+ let res=null;
+ if(mock){res=document.createElement('section');res.className='result';res.id='res';res.hidden=true;res.setAttribute('aria-live','polite');main.appendChild(res)}
+ const all=[],byG=[],chips=[];let checked=false;
+ const pg=bar.querySelector('#pg'),pgb=bar.querySelector('#pgb');
+ const paintChips=ck=>chips.forEach((c,gi)=>{const ps=byG[gi];c.classList.remove('done','ok','bad');
+  if(ck)c.classList.add(ps.every(p=>p.sel===p.c)?'ok':'bad');else if(ps.every(p=>p.sel>=0))c.classList.add('done')});
+ const sync=()=>{const a=all.filter(p=>p.sel>=0).length;pg.textContent=a+' / '+all.length+' answered';pgb.style.width=(100*a/all.length)+'%';if(!checked)paintChips(false)};
+ const wrap=document.createElement('div');wrap.className=mock?'is-mock':'';main.appendChild(wrap);
+ groups.forEach((g,gi)=>{
+  const card=document.createElement('article');card.className='q';card.id='q'+gi;byG[gi]=[];
+  const m=/^(Q\d+)\s·\s([\s\S]*)$/.exec(g.t);
+  card.innerHTML='<div class="q-head"><span class="qn">'+(m?m[1]:g.t)+'</span>'+(m?'<h4>'+m[2]+'</h4>':'')+'</div>'+(g.s?'<div class="stem">'+g.s+'</div>':'');
+  g.parts.forEach((pt,pi)=>{all.push(pt);byG[gi].push(pt);
+   const d=document.createElement('div');d.className='part';
+   const pm=/^([A-Z])\)\s*([\s\S]*)$/.exec(pt.p);
+   d.innerHTML='<div class="pp">'+(pm?'<span class="pl">'+pm[1]+'</span><span>'+pm[2]+'</span>':pt.p)+'</div>';
+   pt.o.forEach((t,oi)=>{const l=document.createElement('label');l.className='opt';
+    l.innerHTML='<input type="radio" name="g'+gi+'_'+pi+'"><span class="ot">'+t+'</span>';
+    l.firstChild.onchange=()=>{pt.sel=oi;pt.els.forEach((x,i)=>x.classList.toggle('sel',i===oi));sync()};
+    pt.els=pt.els||[];pt.els.push(l);d.appendChild(l)});
+   const ex=document.createElement('div');ex.className='ex';ex.textContent=pt.e||'';pt.ex=ex;d.appendChild(ex);card.appendChild(d)});
+  wrap.appendChild(card)});
+ if(mock){const box=head.querySelector('#chips');groups.forEach((g,gi)=>{const c=document.createElement('button');c.className='chip';c.textContent=gi+1;c.setAttribute('aria-label','Go to question '+(gi+1));
+  c.onclick=()=>document.getElementById('q'+gi).scrollIntoView({behavior:smooth(),block:'start'});chips.push(c);box.appendChild(c)})}
+ const upd=(reveal)=>{let ok=0;all.forEach(p=>{p.els.forEach((l,i)=>{l.classList.remove('c','w');if(i===p.c&&(reveal||p.sel>=0)&&reveal)l.classList.add('c');if(!reveal&&p.sel===i)l.classList.add(i===p.c?'c':'w')});if(p.sel===p.c)ok++});return ok};
+ const showResult=(ok,rev)=>{if(!res)return;const pct=Math.round(100*ok/all.length),an=all.filter(p=>p.sel>=0).length;
+  res.innerHTML=catHead(pct>=70?'content':'calm','res-cat')+'<div class="res-main"><div class="res-pct">'+pct+'%</div><div><div class="res-t">'+ok+' of '+all.length+' parts correct</div><div class="res-s">'+an+' answered · '+(all.length-an)+' unanswered · '+(rev?'solutions are shown under each part':'press Show solutions to review explanations')+'</div></div></div>';
+  res.hidden=false;res.scrollIntoView({behavior:smooth(),block:'start'})};
+ document.getElementById('chk').onclick=()=>{const ok=upd(false);document.getElementById('sc').textContent='Score: '+ok+' / '+all.length+' ('+Math.round(100*ok/all.length)+'%)';checked=true;paintChips(true);showResult(ok,false)};
+ document.getElementById('rev').onclick=()=>{upd(true);all.forEach(p=>{p.els.forEach((l,i)=>{if(p.sel===i&&i!==p.c)l.classList.add('w')});p.ex.classList.add('s')});const ok=all.filter(p=>p.sel===p.c).length;document.getElementById('sc').textContent='Score: '+ok+' / '+all.length;checked=true;paintChips(true);showResult(ok,true)};
+ document.getElementById('rst').onclick=()=>open(name);
+ sync();
+ window.scrollTo(0,0)}
+const secs={};
+function open(n){const s=secs[n];show(n,s.groups.map(g=>({t:g.t,s:g.s,parts:build(g.p)})),s.mock)}
+function add(n,groups,cls){secs[n]={groups,mock:cls==='mock'};
+ const b=document.createElement('button');b.dataset.n=n;b.className=cls||'';
+ if(cls==='mock'){const m=/^(.*?)\s*\((\d+)\)\s*$/.exec(n);b.innerHTML=ic('exam')+'<span class="nl">'+(m?m[1]:n)+'</span>'+(m?'<span class="pill">'+m[2]+'</span>':'')}
+ else b.innerHTML=ic((META[n]||{}).icon)+'<span class="nl">'+dispName(n)+'</span>';
+ b.onclick=()=>open(n);nav.appendChild(b)}
+const h=t=>{const e=document.createElement('h3');e.textContent=t;nav.appendChild(e)};
+
+/* ---------- Dashboard ---------- */
+function home(){
+ cur='__home';setActive('__home');closeMenu();
+ const keys=Object.keys(BANK),core=keys.filter(k=>k.indexOf('›')<0),apps=keys.filter(k=>k.indexOf('›')>=0);
+ const bankQ=keys.reduce((a,k)=>a+BANK[k].length,0),mockQ=MOCKS.reduce((a,m)=>a+m[1].length,0);
+ const parts=keys.reduce((a,k)=>a+nPartsOf(BANK[k]),0)+MOCKS.reduce((a,m)=>a+nPartsOf(m[1]),0);
+ const mockLens=MOCKS.map(m=>m[1].length),sameLen=mockLens.every(x=>x===mockLens[0]);
+ const card=k=>'<button class="card" data-open="'+k.replace(/"/g,'&quot;')+'"><span class="ti">'+ic((META[k]||{}).icon)+'</span><b>'+dispName(k)+'</b><span class="ds">'+((META[k]||{}).desc||'')+'</span><span class="ft"><span>'+plural(BANK[k].length,'question')+'</span><span aria-hidden="true">→</span></span></button>';
+ main.innerHTML=
+  '<section class="hero"><div><div class="eyebrow">Differential Equations Practice Hub</div><h1>Welcome to Apricot Cat</h1><p class="sub">Your Differential Equations Practice Space.</p>'
+  +'<p class="d">Choose a section, practice different problem-solving techniques, and challenge yourself with mock exams.</p>'
+  +'<div class="cta"><button class="btn" id="goSec">Browse sections</button><button class="btn g" id="goEx">Try a mock exam</button></div></div>'
+  +'<div class="hero-art">'+catFull()+'</div></section>'
+  +'<section class="stats" aria-label="Site statistics">'
+  +'<div class="stat"><span class="t">'+ic('count')+'</span><div><div class="n">'+(bankQ+mockQ)+'</div><div class="l">Main Questions</div><div class="s">'+bankQ+' practice + '+mockQ+' in mock exams · '+keys.reduce((a,k)=>a+nPartsOf(BANK[k]),0)+' practice subparts</div></div></div>'
+  +'<div class="stat"><span class="t">'+ic('grid')+'</span><div><div class="n">'+keys.length+'</div><div class="l">Available Sections</div><div class="s">'+core.length+' topics + '+apps.length+' applications</div></div></div>'
+  +'<div class="stat"><span class="t">'+ic('exam')+'</span><div><div class="n">'+MOCKS.length+'</div><div class="l">Mock Exams</div><div class="s">'+(sameLen?mockLens[0]+' questions each':mockLens.join(' and ')+' questions')+'</div></div></div></section>'
+  +'<div class="sec-title" id="secTop"><h2>Question Bank</h2><span>'+plural(core.length,'section')+'</span></div><div class="cards">'+core.map(card).join('')+'</div>'
+  +'<div class="sec-title"><h2>Applications</h2><span>'+plural(apps.length,'section')+'</span></div><div class="cards apps">'+apps.map(card).join('')+'</div>'
+  +'<section class="exams" id="exTop"><div class="ex-top"><div><div class="eyebrow">Exam simulations</div><h2>Mock Exams</h2><p>Full-length simulations, separate from regular practice. Answers stay hidden until you check them.</p></div>'+catHead('focus','ex-cat')+'</div>'
+  +'<div class="ex-grid">'+MOCKS.map(m=>'<button class="ex-card" data-open="'+m[0].replace(/"/g,'&quot;')+'"><span class="big">'+m[1].length+'<small>questions</small></span><b>'+cleanMock(m[0])+'</b><span class="ds">'+(MOCK_META[m[0]]||'')+' '+plural(nPartsOf(m[1]),'part')+' in total.</span><span class="go">Start exam →</span></button>').join('')+'</div></section>';
+ main.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.getAttribute('data-open')));
+ document.getElementById('goSec').onclick=()=>document.getElementById('secTop').scrollIntoView({behavior:smooth(),block:'start'});
+ document.getElementById('goEx').onclick=()=>document.getElementById('exTop').scrollIntoView({behavior:smooth(),block:'start'});
+ window.scrollTo(0,0)}
+
+/* ---------- Build sidebar + start ---------- */
+const homeBtn=document.createElement('button');homeBtn.dataset.n='__home';homeBtn.innerHTML=ic('home')+'<span class="nl">Dashboard</span>';homeBtn.onclick=home;nav.appendChild(homeBtn);
+document.getElementById('brand').onclick=home;
+h('Question bank');
+for(const k in BANK){if(k.indexOf('›')<0)add(k,BANK[k],'')}
+h('Applications');
+for(const k in BANK){if(k.indexOf('›')>=0)add(k,BANK[k],'sub')}
+nav.appendChild(document.createElement('hr'));
+h('Mock exams');
+for(const [nm,arr] of MOCKS){add(nm,arr,'mock')}
+home();
+</script></body></html>
